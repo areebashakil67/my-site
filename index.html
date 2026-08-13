@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeAura — Make Your Space Feel Like Home | Premium Home Décor Pakistan</title>
+<meta name="description" content="HomeAura is Pakistan's premium home décor & lifestyle store. Shop wall art, lamps, candles, cushions, plants, vases & more. Cash on Delivery nationwide.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css">
+<style>
+/* ============ HOMEAURA DESIGN SYSTEM ============ */
+:root{
+  --cream:#FBF7F0;--cream2:#F5EEE3;--white:#FFFDF9;--beige:#EDE4D4;--line:#E7DECF;
+  --blue:#DCE8F0;--blue2:#7FA3BB;--lav:#E9E4F4;--lav2:#8E82B8;--sage:#DFE7DA;--sage2:#7E9077;--saged:#5A6C53;
+  --ink:#28272E;--ink2:#6B6875;--gold:#C2A26B;--clay:#BC6A4C;--err:#B4553F;
+  --r:20px;--sh:0 12px 34px rgba(40,39,46,.08);--sh2:0 20px 50px rgba(40,39,46,.14);
+  --fd:'Fraunces Variable',Georgia,serif;--fb:'Inter Variable',system-ui,sans-serif;
+  --tr:.35s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--cream);color:var(--ink);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14.5px;color:var(--ink)}
+h1,h2,h3,h4,.serif{font-family:var(--fd);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+::selection{background:var(--sage2);color:#fff}
+.wrap{max-width:1260px;margin:0 auto;padding:0 26px}
+.sec{padding:88px 0}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.f{fill:currentColor;stroke:none}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--cream);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s,visibility .6s}
+#loader .ld-logo{font-family:var(--fd);font-size:42px;letter-spacing:.02em;animation:ldPulse 1.6s ease infinite}
+#loader .ld-logo span{color:var(--sage2)}
+#loader .ld-bar{width:180px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+#loader .ld-bar i{display:block;height:100%;width:40%;background:var(--sage2);animation:ldBar 1.1s ease infinite}
+#loader p{color:var(--ink2);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+body.loaded #loader{opacity:0;visibility:hidden}
+@keyframes ldBar{0%{transform:translateX(-100%)}100%{transform:translateX(450%)}}
+@keyframes ldPulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* toasts */
+#toasts{position:fixed;top:20px;right:20px;z-index:300;display:flex;flex-direction:column;gap:10px;max-width:min(360px,90vw)}
+.toast{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);padding:13px 16px;display:flex;gap:11px;align-items:center;transform:translateX(120%);opacity:0;transition:.45s cubic-bezier(.2,.9,.3,1.2);font-size:14px}
+.toast.show{transform:none;opacity:1}
+.toast .t-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.toast.success .t-ic{background:var(--sage);color:var(--saged)}
+.toast.error .t-ic{background:#F3DED7;color:var(--err)}
+.toast.info .t-ic{background:var(--blue);color:#4E7591}
+/* header */
+#topbar{background:var(--ink);color:#EDE9E0;font-size:12.5px;text-align:center;padding:9px 16px;letter-spacing:.06em}
+#topbar b{color:var(--gold)}
+#hdr{position:sticky;top:0;z-index:100;background:rgba(251,247,240,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:var(--tr)}
+#hdr.scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(40,39,46,.06)}
+.nav{display:flex;align-items:center;gap:26px;height:72px}
+.logo{font-family:var(--fd);font-size:26px;font-weight:700;display:flex;align-items:center;gap:9px}
+.logo .lg-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--sage2),var(--lav2));display:inline-block}
+.logo span{color:var(--sage2)}
+.links{display:flex;gap:4px;margin-left:8px}
+.links a{padding:9px 13px;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink2);position:relative;transition:var(--tr)}
+.links a:hover{color:var(--ink);background:var(--cream2)}
+.links a.on{color:var(--ink)}
+.links a.on::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;border-radius:2px;background:var(--sage2)}
+.nav-ic{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--ink);transition:var(--tr)}
+.icon-btn:hover{background:var(--cream2);transform:translateY(-1px)}
+.bdg{position:absolute;top:4px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--sage2);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.bdg.zero{display:none}
+.bdg.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.45)}}
+.burger{display:none;flex-direction:column;gap:5px;width:42px;height:42px;align-items:center;justify-content:center;border-radius:12px}
+.burger span{width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.35s}
+body.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* mobile menu */
+#mmenu{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:var(--white);z-index:150;transform:translateX(105%);transition:.5s cubic-bezier(.7,0,.3,1);display:flex;flex-direction:column;box-shadow:var(--sh2)}
+body.menu-open #mmenu{transform:none}
+.mm-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+#mmenu nav{padding:14px;display:flex;flex-direction:column;overflow:auto}
+#mmenu nav a{padding:14px 16px;border-radius:12px;font-size:16px;font-weight:500;opacity:0;transform:translateX(24px);transition:.4s}
+body.menu-open #mmenu nav a{opacity:1;transform:none}
+#mmenu nav a:hover{background:var(--cream2)}
+.mm-foot{margin-top:auto;padding:20px 22px;border-top:1px solid var(--line);display:flex;gap:10px}
+.mm-foot .btn{flex:1;justify-content:center}
+#mback{position:fixed;inset:0;background:rgba(40,39,46,.4);backdrop-filter:blur(3px);z-index:140;opacity:0;visibility:hidden;transition:.4s}
+body.menu-open #mback{opacity:1;visibility:visible}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;letter-spacing:.02em;transition:var(--tr);position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(40,39,46,.22)}
+.btn:active{transform:translateY(0)}
+.btn.sage{background:var(--sage2)}
+.btn.sage:hover{background:var(--saged)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink);box-shadow:none;background:var(--white)}
+.btn.light{background:var(--white);color:var(--ink)}
+.btn.sm{padding:10px 18px;font-size:13.5px;border-radius:12px}
+.btn.lg{padding:17px 34px;font-size:15.5px}
+.btn.wide{width:100%;justify-content:center}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* forms */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;letter-spacing:.02em}
+.input,select.input,textarea.input{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:13px;background:var(--white);transition:var(--tr);outline:none}
+.input:focus{border-color:var(--sage2);box-shadow:0 0 0 4px rgba(126,144,119,.14)}
+.input.err{border-color:var(--err)}
+.f-err{color:var(--err);font-size:12.5px;margin-top:5px;display:none}
+.f-err.show{display:block;animation:fadeUp .3s}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* section head */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sage2)}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--sage2)}
+.sec-head{margin-bottom:44px}
+.sec-head h2{font-size:clamp(28px,4vw,42px);margin:10px 0 10px}
+.sec-head p{color:var(--ink2);max-width:560px}
+.sec-head.center{text-align:center}.sec-head.center p{margin:0 auto}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+#app{animation:fadeUp .5s ease}
+#app.page-in{animation:fadeUp .5s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:heroZoom 14s ease alternate infinite}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,247,240,.96) 0%,rgba(251,247,240,.82) 38%,rgba(251,247,240,.15) 75%,rgba(251,247,240,0) 100%)}
+.hero-in{position:relative;z-index:2;max-width:640px;padding:90px 0}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:18px 0 20px}
+.hero h1 em{font-style:italic;color:var(--sage2)}
+.hero p{font-size:17px;color:var(--ink2);max-width:470px;margin-bottom:34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:34px;margin-top:52px;flex-wrap:wrap}
+.hstat b{font-family:var(--fd);font-size:26px;display:block}
+.hstat span{font-size:12.5px;color:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+.float-chip{position:absolute;z-index:3;background:rgba(255,253,249,.85);backdrop-filter:blur(10px);border:1px solid rgba(231,222,207,.9);border-radius:16px;padding:12px 18px;display:flex;gap:10px;align-items:center;box-shadow:var(--sh);font-size:13px;font-weight:600;animation:float 6s ease-in-out infinite}
+.float-chip .ic{color:var(--sage2)}
+.fc1{top:22%;right:9%}.fc2{top:48%;right:24%;animation-delay:1.4s}.fc3{bottom:14%;right:12%;animation-delay:2.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+/* categories */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cat-card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--white);border:1px solid var(--line);box-shadow:var(--sh);transition:var(--tr);cursor:pointer}
+.cat-card:hover{transform:translateY(-8px);box-shadow:var(--sh2)}
+.cat-card .cc-img{height:230px;overflow:hidden}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.cat-card:hover img{transform:scale(1.09)}
+.cc-body{padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+.cc-body h3{font-size:19px}
+.cc-body small{display:block;color:var(--ink2);font-size:12.5px}
+.cc-go{width:40px;height:40px;border-radius:12px;background:var(--cream2);display:grid;place-items:center;transition:var(--tr)}
+.cat-card:hover .cc-go{background:var(--sage2);color:#fff;transform:rotate(-45deg)}
+/* product cards */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pcard{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:var(--tr);display:flex;flex-direction:column;position:relative}
+.pcard:hover{transform:translateY(-8px);box-shadow:var(--sh2)}
+.pc-img{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer;background:var(--cream2)}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.pcard:hover .pc-img img{transform:scale(1.08)}
+.pc-badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.badge{padding:5px 11px;border-radius:9px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.badge.sale{background:var(--clay);color:#fff}
+.badge.new{background:var(--lav2);color:#fff}
+.badge.out{background:var(--ink);color:#fff}
+.pc-acts{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.pc-acts .icon-btn{width:38px;height:38px;background:rgba(255,253,249,.92);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(40,39,46,.12);border-radius:11px;opacity:0;transform:translateX(10px);transition:.3s}
+.pcard:hover .pc-acts .icon-btn{opacity:1;transform:none}
+.pc-acts .icon-btn:nth-child(2){transition-delay:.06s}
+.pc-acts .icon-btn:hover{background:var(--white)}
+.icon-btn.wished{color:var(--clay)}
+.icon-btn.wished .ic{fill:var(--clay)}
+.heart-pop{animation:hpop .45s}
+@keyframes hpop{40%{transform:scale(1.35)}}
+.pc-qv{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;opacity:0;transform:translateY(12px);transition:.35s}
+.pcard:hover .pc-qv{opacity:1;transform:none}
+.pc-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.pc-cat{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.pc-name{font-size:16.5px;font-weight:600;font-family:var(--fd);cursor:pointer;transition:.25s}
+.pc-name:hover{color:var(--sage2)}
+.stars{display:flex;gap:2px;align-items:center}
+.stars .ic{width:14px;height:14px;color:#D8D2C6}
+.stars .ic.on{color:var(--gold)}
+.stars small{margin-left:6px;color:var(--ink2);font-size:12px}
+.pc-price{display:flex;align-items:baseline;gap:9px;margin-top:auto}
+.price{font-weight:800;font-size:16.5px}
+.old{color:var(--ink2);text-decoration:line-through;font-size:13px}
+.pc-add{margin-top:8px}
+/* list view */
+.pgrid.listv{grid-template-columns:1fr}
+.pgrid.listv .pcard{flex-direction:row}
+.pgrid.listv .pc-img{width:250px;aspect-ratio:auto;flex:none}
+.pgrid.listv .pc-acts .icon-btn,.pgrid.listv .pc-qv{opacity:1;transform:none}
+/* offer banner */
+.offer{position:relative;border-radius:28px;overflow:hidden;min-height:380px;display:flex;align-items:center}
+.offer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.offer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,39,46,.78),rgba(40,39,46,.25))}
+.offer-in{position:relative;z-index:2;padding:60px;color:#fff;max-width:560px}
+.offer-in .eyebrow{color:var(--gold)}.offer-in .eyebrow::before{background:var(--gold)}
+.offer-in h2{font-size:clamp(30px,4vw,46px);margin:12px 0}
+.offer-in p{opacity:.85;margin-bottom:28px}
+/* benefits */
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ben{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:32px 26px;text-align:center;transition:var(--tr)}
+.ben:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.ben .b-ic{width:62px;height:62px;border-radius:20px;margin:0 auto 18px;display:grid;place-items:center;transition:.4s}
+.ben:hover .b-ic{transform:rotate(-8deg) scale(1.08)}
+.ben:nth-child(1) .b-ic{background:var(--sage);color:var(--saged)}
+.ben:nth-child(2) .b-ic{background:var(--blue);color:#4E7591}
+.ben:nth-child(3) .b-ic{background:var(--lav);color:var(--lav2)}
+.ben:nth-child(4) .b-ic{background:var(--cream2);color:var(--clay)}
+.ben h3{font-size:18px;margin-bottom:8px}
+.ben p{font-size:13.5px;color:var(--ink2)}
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--sh);transition:var(--tr)}
+.rev:hover{transform:translateY(-6px)}
+.rev-head{display:flex;gap:13px;align-items:center;margin-bottom:14px}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px;flex:none}
+.rev p{font-size:14px;color:var(--ink2)}
+/* gallery */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1;cursor:pointer}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal:hover img{transform:scale(1.08)}
+.gal::after{content:"";position:absolute;inset:0;background:rgba(40,39,46,0);transition:.4s}
+.gal:hover::after{background:rgba(40,39,46,.28)}
+.gal .g-ic{position:absolute;inset:0;display:grid;place-items:center;color:#fff;opacity:0;transition:.35s;z-index:2;transform:scale(.7)}
+.gal:hover .g-ic{opacity:1;transform:scale(1)}
+/* newsletter */
+.news{background:linear-gradient(120deg,var(--lav) 0%,var(--blue) 55%,var(--sage) 100%);border-radius:28px;padding:64px 40px;text-align:center;position:relative;overflow:hidden}
+.news h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:12px}
+.news p{color:var(--ink2);max-width:480px;margin:0 auto 28px}
+.news form{display:flex;gap:10px;max-width:480px;margin:0 auto}
+.news input{flex:1}
+/* footer */
+footer{background:var(--ink);color:#C9C5CE;margin-top:90px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:44px;padding:70px 0 50px}
+.ft h4{color:#fff;font-size:16px;margin-bottom:18px}
+.ft .logo{color:#fff;margin-bottom:16px}
+.ft p{font-size:13.5px;line-height:1.8}
+.ft a{display:block;padding:5px 0;font-size:13.5px;transition:.25s}
+.ft a:hover{color:var(--gold);transform:translateX(4px)}
+.ft-social{display:flex;gap:10px;margin-top:18px}
+.ft-social button{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;transition:var(--tr)}
+.ft-social button:hover{background:var(--sage2);transform:translateY(-3px)}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px}
+/* drawer */
+#backdrop{position:fixed;inset:0;background:rgba(40,39,46,.45);backdrop-filter:blur(4px);z-index:160;opacity:0;visibility:hidden;transition:.4s}
+body.drawer-open #backdrop,body.modal-open #backdrop{opacity:1;visibility:visible}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);background:var(--white);z-index:170;transform:translateX(105%);transition:.5s cubic-bezier(.7,0,.3,1);display:flex;flex-direction:column;box-shadow:var(--sh2)}
+body.drawer-open #drawer{transform:none}
+.dw-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.dw-head h3{font-size:20px}
+#dwBody{flex:1;overflow:auto;padding:20px 24px}
+.dw-foot{border-top:1px solid var(--line);padding:18px 24px;background:var(--cream)}
+.ci{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line);animation:fadeUp .4s}
+.ci img{width:74px;height:74px;border-radius:14px;object-fit:cover;flex:none}
+.ci-in{flex:1;min-width:0}
+.ci-name{font-weight:600;font-size:14px;font-family:var(--fd)}
+.ci-meta{font-size:12px;color:var(--ink2)}
+.qty{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;background:var(--white)}
+.qty button{width:30px;height:32px;display:grid;place-items:center;transition:.2s}
+.qty button:hover{background:var(--cream2)}
+.qty b{min-width:30px;text-align:center;font-size:13.5px}
+.trow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:var(--ink2)}
+.trow.total{color:var(--ink);font-weight:800;font-size:16.5px;padding-top:9px}
+.trow .free{color:var(--saged);font-weight:700}
+.coupon-row{display:flex;gap:8px;margin:10px 0}
+.coupon-row input{flex:1;padding:10px 14px;border:1.5px dashed var(--sage2);border-radius:11px;background:var(--white);text-transform:uppercase;letter-spacing:.06em}
+/* modal */
+.modal{position:fixed;inset:0;z-index:180;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.35s}
+.modal.open{opacity:1;visibility:visible}
+.m-box{background:var(--white);border-radius:24px;box-shadow:var(--sh2);max-width:920px;width:100%;max-height:90vh;overflow:auto;transform:scale(.92) translateY(14px);transition:.4s cubic-bezier(.3,1.2,.4,1)}
+.modal.open .m-box{transform:none}
+.m-close{position:absolute;top:14px;right:14px;z-index:5}
+/* shop */
+.shop-head{padding:52px 0 26px}
+.crumbs{font-size:12.5px;color:var(--ink2);margin-bottom:10px}
+.crumbs a:hover{color:var(--sage2)}
+.shop-layout{display:grid;grid-template-columns:262px 1fr;gap:30px;align-items:start;padding-bottom:90px}
+.filters{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto}
+.f-sec{padding:14px 0;border-bottom:1px dashed var(--line)}
+.f-sec:last-child{border:none}
+.f-sec h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;color:var(--ink2);font-family:var(--fb);font-weight:700}
+.f-opt{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;cursor:pointer}
+.f-opt input{accent-color:var(--sage2);width:16px;height:16px;cursor:pointer}
+.f-opt small{margin-left:auto;color:var(--ink2)}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.toolbar .input{max-width:260px}
+.toolbar select{width:auto;padding:11px 14px}
+.vt{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.vt button{width:40px;height:42px;display:grid;place-items:center;color:var(--ink2)}
+.vt button.on{background:var(--ink);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--sage);color:var(--saged);border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:600;animation:fadeUp .3s}
+.chip button{display:grid;place-items:center}
+.empty{padding:70px 20px;text-align:center;color:var(--ink2)}
+.empty .ic{width:52px;height:52px;margin:0 auto 16px;color:var(--line)}
+/* product page */
+.p-page{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;padding:40px 0 70px;align-items:start}
+.gal-main{border-radius:24px;overflow:hidden;aspect-ratio:1;position:relative;cursor:zoom-in;background:var(--cream2)}
+.gal-main img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.gal-main.zoomed img{transform:scale(1.9)}
+.gal-th{display:flex;gap:12px;margin-top:14px}
+.gal-th button{width:82px;height:82px;border-radius:16px;overflow:hidden;border:2px solid transparent;transition:.3s;padding:0}
+.gal-th button.on{border-color:var(--sage2)}
+.gal-th img{width:100%;height:100%;object-fit:cover}
+.p-info h1{font-size:clamp(26px,3vw,38px);margin:8px 0 12px}
+.p-price{display:flex;align-items:baseline;gap:14px;margin:16px 0}
+.p-price .price{font-size:28px}
+.save-tag{background:var(--sage);color:var(--saged);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}
+.swatches{display:flex;gap:9px}
+.sw{padding:8px 15px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;transition:.25s;background:var(--white)}
+.sw.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.p-buy{display:flex;gap:12px;align-items:stretch;margin:20px 0;flex-wrap:wrap}
+.p-ship{display:grid;gap:10px;margin-top:22px}
+.ship-row{display:flex;gap:12px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:13.5px}
+.ship-row .ic{color:var(--sage2)}
+.tabs{display:flex;gap:6px;border-bottom:1.5px solid var(--line);margin:26px 0 22px;flex-wrap:wrap}
+.tabs button{padding:12px 20px;font-weight:600;font-size:14px;color:var(--ink2);border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:.25s}
+.tabs button.on{color:var(--ink);border-color:var(--sage2)}
+.spec-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.spec-tbl td{padding:11px 14px;border-bottom:1px dashed var(--line)}
+.spec-tbl td:first-child{color:var(--ink2);width:180px}
+.rev-item{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+/* checkout */
+.co-layout{display:grid;grid-template-columns:1.35fr .95fr;gap:30px;padding:36px 0 90px;align-items:start}
+.co-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-bottom:20px}
+.co-card h3{font-size:19px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.co-num{width:28px;height:28px;border-radius:9px;background:var(--sage);color:var(--saged);display:grid;place-items:center;font-size:13px;font-weight:800;font-family:var(--fb)}
+.pay-opt{border:1.5px solid var(--line);border-radius:15px;padding:16px 18px;display:flex;gap:13px;align-items:center;cursor:pointer;transition:.25s;margin-bottom:10px}
+.pay-opt.on{border-color:var(--sage2);background:rgba(126,144,119,.07)}
+.pay-opt .ic{color:var(--sage2)}
+.pay-opt b{font-size:14.5px;display:block}
+.pay-opt small{color:var(--ink2)}
+.sum-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:sticky;top:96px}
+.sum-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.sum-item img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+/* success */
+.ok-wrap{max-width:760px;margin:0 auto;padding:70px 20px;text-align:center}
+.ok-ring{width:110px;height:110px;margin:0 auto 26px}
+.ok-ring circle{stroke:var(--sage2);stroke-width:3;fill:none;stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1s .2s ease forwards}
+.ok-ring path{stroke:var(--sage2);stroke-width:4;fill:none;stroke-dasharray:80;stroke-dashoffset:80;animation:draw .7s .9s ease forwards;stroke-linecap:round;stroke-linejoin:round}
+@keyframes draw{to{stroke-dashoffset:0}}
+.confetti{position:fixed;top:-12px;z-index:1;border-radius:3px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+/* auth */
+.auth{display:grid;grid-template-columns:1fr 1fr;max-width:1020px;margin:60px auto;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh2);background:var(--white)}
+.auth-img{position:relative;min-height:520px}
+.auth-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.auth-img::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(40,39,46,0),rgba(40,39,46,.55))}
+.auth-img .q{position:absolute;bottom:30px;left:30px;right:30px;color:#fff;z-index:2;font-family:var(--fd);font-size:24px;line-height:1.35}
+.auth-form{padding:52px 48px}
+.auth-form h1{font-size:30px;margin-bottom:6px}
+.auth-form>p{color:var(--ink2);font-size:14px;margin-bottom:26px}
+.divider{display:flex;align-items:center;gap:14px;color:var(--ink2);font-size:12.5px;margin:20px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbtn{width:100%;justify-content:center;background:var(--white);border:1.5px solid var(--line);color:var(--ink)}
+.gbtn:hover{border-color:#bbb;box-shadow:var(--sh)}
+/* account */
+.acc{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:40px 0 90px;align-items:start}
+.acc-side{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:sticky;top:96px}
+.acc-user{display:flex;gap:12px;align-items:center;padding:10px 12px 18px;border-bottom:1px dashed var(--line);margin-bottom:12px}
+.acc-side button{width:100%;text-align:left;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:500;display:flex;gap:11px;align-items:center;color:var(--ink2);transition:.25s}
+.acc-side button.on{background:var(--ink);color:#fff}
+.acc-side button:hover:not(.on){background:var(--cream2);color:var(--ink)}
+/* orders */
+.order-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px;transition:var(--tr)}
+.order-card:hover{box-shadow:var(--sh)}
+.oc-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.status{padding:5px 13px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.status.Pending{background:#F4E8D4;color:#9A7434}.status.Confirmed{background:var(--blue);color:#4E7591}.status.Shipped{background:var(--lav);color:var(--lav2)}.status.Delivered{background:var(--sage);color:var(--saged)}.status.Cancelled{background:#F3DED7;color:var(--err)}
+.oc-items{display:flex;gap:8px;flex-wrap:wrap}
+.oc-items img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+/* about */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-split img{border-radius:24px;box-shadow:var(--sh)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:34px 20px;text-align:center}
+.stat b{font-family:var(--fd);font-size:38px;color:var(--sage2);display:block}
+.stat span{font-size:13px;color:var(--ink2)}
+/* contact */
+.con-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:start}
+.con-card{display:flex;gap:14px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;align-items:center}
+.con-card .b-ic{width:48px;height:48px;border-radius:14px;background:var(--sage);color:var(--saged);display:grid;place-items:center;flex:none}
+.map{height:260px;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--sage) 0%,var(--blue) 100%);border:1px solid var(--line)}
+.map::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 44px,rgba(255,255,255,.5) 44px 46px),repeating-linear-gradient(90deg,transparent 0 44px,rgba(255,255,255,.5) 44px 46px)}
+.map .pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);color:var(--clay);animation:float 3s ease-in-out infinite}
+.map .pin .ic{width:40px;height:40px}
+.map small{position:absolute;bottom:12px;left:14px;background:rgba(255,253,249,.9);padding:5px 12px;border-radius:9px;font-weight:600}
+/* faq */
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;transition:var(--tr)}
+.faq-item.open{box-shadow:var(--sh);border-color:var(--sage2)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 24px;font-weight:600;font-size:15.5px;text-align:left}
+.faq-q .ic{transition:.35s;color:var(--sage2)}
+.faq-item.open .faq-q .ic{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 24px 22px;color:var(--ink2);font-size:14.5px}
+/* admin */
+body.admin{background:#F3EFE7}
+body.admin #hdr,body.admin footer,body.admin #topbar{display:none}
+.adm{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.adm-side{background:var(--ink);color:#B9B5C0;padding:26px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.adm-side .logo{color:#fff;margin-bottom:30px;padding:0 10px}
+.adm-side button{width:100%;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:500;transition:.25s;margin-bottom:3px}
+.adm-side button.on{background:var(--sage2);color:#fff}
+.adm-side button:hover:not(.on){background:rgba(255,255,255,.08);color:#fff}
+.adm-main{padding:34px 38px;min-width:0}
+.adm-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.adm-top h1{font-size:28px}
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+.scard{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.scard .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px}
+.scard b{font-size:24px;font-family:var(--fd);display:block}
+.scard span{font-size:12.5px;color:var(--ink2)}
+.tbl-wrap{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+.tbl th{text-align:left;padding:14px 18px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--line);background:var(--cream)}
+.tbl td{padding:13px 18px;border-bottom:1px solid var(--cream2);vertical-align:middle}
+.tbl tr:last-child td{border:none}
+.tbl img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.tbl .icon-btn{width:34px;height:34px}
+.mini-btn{padding:7px 13px;border-radius:9px;font-size:12px;font-weight:600;background:var(--cream2);transition:.25s}
+.mini-btn:hover{background:var(--beige)}
+.mini-btn.danger{background:#F3DED7;color:var(--err)}
+select.mini-sel{padding:7px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--white);font-size:12.5px}
+.chart-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px}
+.adm-grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+/* misc */
+#toTop{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;z-index:90;opacity:0;visibility:hidden;transform:translateY(14px);transition:.4s;box-shadow:var(--sh2)}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{background:var(--sage2)}
+.pill-note{background:var(--blue);color:#41678A;border-radius:12px;padding:11px 16px;font-size:12.5px;display:flex;gap:9px;align-items:center;margin-top:14px}
+/* responsive */
+@media(max-width:1080px){.pgrid{grid-template-columns:repeat(3,1fr)}.cat-grid{grid-template-columns:repeat(3,1fr)}.ben-grid{grid-template-columns:repeat(2,1fr)}.stat-cards{grid-template-columns:repeat(2,1fr)}.links{display:none}.burger{display:flex}}
+@media(max-width:880px){.shop-layout{grid-template-columns:1fr}.filters{position:fixed;top:0;left:0;bottom:0;width:min(340px,88vw);z-index:170;border-radius:0;transform:translateX(-105%);transition:.45s;max-height:none}body.filters-open .filters{transform:none}.p-page,.co-layout,.con-grid,.about-split,.auth{grid-template-columns:1fr}.auth-img{min-height:240px}.acc{grid-template-columns:1fr}.acc-side{position:static}.rev-grid{grid-template-columns:1fr}.gal-grid{grid-template-columns:repeat(2,1fr)}.cat-grid{grid-template-columns:repeat(2,1fr)}.pgrid{grid-template-columns:repeat(2,1fr)}.ft{grid-template-columns:1fr 1fr}.adm{grid-template-columns:1fr}.adm-side{position:static;height:auto;display:flex;overflow:auto;gap:4px;padding:12px}.adm-side .logo{display:none}.adm-side button{white-space:nowrap;width:auto}.adm-main{padding:20px}.adm-grid2{grid-template-columns:1fr}.hero-in{padding:60px 0}.float-chip{display:none}.stat-grid{grid-template-columns:repeat(2,1fr)}.auth-form{padding:36px 26px}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}.pgrid.listv .pc-img{width:100%;aspect-ratio:1}.cat-grid{grid-template-columns:1fr}.ben-grid{grid-template-columns:1fr}.ft{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}.news form{flex-direction:column}.offer-in{padding:36px 26px}.stat-cards{grid-template-columns:1fr}.nav{gap:12px}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true"><div class="ld-logo">Home<span>Aura</span></div><div class="ld-bar"><i></i></div><p>Make Your Space Feel Like Home.</p></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="topbar">Free delivery on orders over <b>Rs. 5,000</b> &nbsp;·&nbsp; Cash on Delivery available across Pakistan 🇵</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#/" aria-label="HomeAura home"><span class="lg-dot"></span>Home<span>Aura</span></a>
+    <nav class="links" id="navLinks" aria-label="Primary">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/shop" data-nav="shop">Shop</a>
+      <a href="#/categories" data-nav="categories">Categories</a>
+      <a href="#/shop?new=1" data-nav="new">New Arrivals</a>
+      <a href="#/shop?best=1" data-nav="best">Best Sellers</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav-ic">
+      <button class="icon-btn" data-act="search" aria-label="Search"><i data-icon="search"></i></button>
+      <a class="icon-btn" href="#/wishlist" aria-label="Wishlist"><i data-icon="heart"></i><b class="bdg zero" id="wishCount">0</b></a>
+      <button class="icon-btn" data-act="cart" aria-label="Cart"><i data-icon="bag"></i><b class="bdg zero" id="cartCount">0</b></button>
+      <a class="icon-btn" href="#/account" aria-label="Account"><i data-icon="user"></i></a>
+      <button class="burger" data-act="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div id="mback" data-act="menu-close"></div>
+<div id="mmenu" aria-label="Mobile menu">
+  <div class="mm-head"><a class="logo" href="#/">Home<span>Aura</span></a><button class="icon-btn" data-act="menu-close" aria-label="Close menu"><i data-icon="x"></i></button></div>
+  <nav>
+    <a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/categories">Categories</a><a href="#/shop?new=1">New Arrivals</a><a href="#/shop?best=1">Best Sellers</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/faq">FAQ</a><a href="#/wishlist">Wishlist</a><a href="#/orders">My Orders</a>
+  </nav>
+  <div class="mm-foot"><a class="btn ghost sm" href="#/login">Login</a><a class="btn sm" href="#/register">Create Account</a></div>
+</div>
+
+<div id="searchOv" class="modal" role="dialog" aria-label="Search">
+  <div class="m-box" style="max-width:640px;padding:26px">
+    <button class="icon-btn m-close" data-act="close-all" aria-label="Close search"><i data-icon="x"></i></button>
+    <h3 class="serif" style="font-size:22px;margin-bottom:16px">Search HomeAura</h3>
+    <input class="input" id="searchInput" placeholder="Search lamps, candles, cushions…" autocomplete="off">
+    <div id="searchRes" style="margin-top:14px"></div>
+  </div>
+</div>
+
+<div id="backdrop" data-act="close-all"></div>
+
+<aside id="drawer" aria-label="Shopping cart">
+  <div class="dw-head"><h3 class="serif">Your Cart <span id="dwCount" style="color:var(--ink2);font-size:14px"></span></h3><button class="icon-btn" data-act="close-all" aria-label="Close cart"><i data-icon="x"></i></button></div>
+  <div id="dwBody"></div>
+  <div class="dw-foot" id="dwFoot"></div>
+</aside>
+
+<div id="qv" class="modal" role="dialog" aria-label="Quick view"><div class="m-box" id="qvBody" style="position:relative"></div></div>
+<div id="gm" class="modal" role="dialog" aria-label="Dialog"><div class="m-box" id="gmBody" style="position:relative;max-width:640px"></div></div>
+
+<main id="app"></main>
+
+<button id="toTop" data-act="top" aria-label="Back to top"><i data-icon="chevU"></i></button>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="logo" href="#/">Home<span style="color:var(--sage2)">Aura</span></a>
+        <p>Make Your Space Feel Like Home. Premium home décor & lifestyle pieces, thoughtfully curated and delivered across Pakistan.</p>
+        <div class="ft-social">
+          <button data-act="social" data-net="Instagram" aria-label="Instagram"><i data-icon="insta"></i></button>
+          <button data-act="social" data-net="Facebook" aria-label="Facebook"><i data-icon="fb"></i></button>
+          <button data-act="social" data-net="TikTok" aria-label="TikTok"><i data-icon="tiktok"></i></button>
+          <button data-act="social" data-net="Pinterest" aria-label="Pinterest"><i data-icon="pin2"></i></button>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/categories">Categories</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Customer Service</h4>
+        <a href="#/page/shipping">Shipping</a><a href="#/page/returns">Returns</a><a href="#/page/privacy">Privacy Policy</a><a href="#/page/terms">Terms & Conditions</a>
+      </div>
+      <div>
+        <h4>Bring More Beauty Home.</h4>
+        <p style="margin-bottom:14px">Subscribe for new arrivals, exclusive offers and home décor inspiration.</p>
+        <form data-form="newsletter" novalidate style="display:flex;gap:8px">
+          <input class="input" type="email" name="email" placeholder="Your email address" aria-label="Email">
+          <button class="btn sage sm" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="ft-bottom"><span>© 2026 HomeAura Pakistan. All rights reserved.</span><span>Cash on Delivery · Bank Transfer · Cards — Prices in PKR</span></div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   HOMEAURA — frontend demo (backend-ready)
+   BACKEND NOTES:
+   • The DB object below is the single data-access layer. Replace DB.get/DB.set
+     with real API calls (e.g. fetch('/api/products')) when a backend exists.
+   • Auth (login/register) is simulated with hashed demo credentials in
+     localStorage. Connect a real auth system (JWT / sessions) server-side.
+   • Payments are SIMULATED for demo. Connect JazzCash / Stripe / PayFast
+     gateway server-side before going live. Never store real card data.
+===================================================================== */
+'use strict';
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>'Rs. '+Math.round(n).toLocaleString('en-US');
+const hash=s=>{let x=7;for(const c of s)x=(x*31+c.charCodeAt(0))|0;return 'h'+Math.abs(x).toString(36)}; // demo-only hash
+const DB={get(k,d){try{const v=JSON.parse(localStorage.getItem('ha_'+k));return v==null?d:v}catch(e){return d}},set(k,v){localStorage.setItem('ha_'+k,JSON.stringify(v))},del(k){localStorage.removeItem('ha_'+k)}};
+
+/* ---------- icons ---------- */
+const IC={
+search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',bag:'<path d="M6 8h12l-1.2 13H7.2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+heart:'<path d="M12 20.5s-7.4-4.6-9.6-8.9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.6 5.6c-2.2 4.3-9.6 8.9-9.6 8.9z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.4-3.8 4.6-5.7 7.5-5.7s6.1 1.9 7.5 5.7"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"/>',
+chevD:'<path d="M6 9l6 6 6-6"/>',chevU:'<path d="M6 15l6-6 6 6"/>',chevR:'<path d="M9 6l6 6-6 6"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+trash:'<path d="M4 7h16M9 7V5h6v2M6.5 7l1 14h9l1-14"/>',eye:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+list:'<path d="M4 6h16M4 12h16M4 18h16"/>',filter:'<path d="M3 5h18l-7 8v5.5L10 21v-8L3 5z"/>',
+truck:'<rect x="2" y="6" width="12" height="10" rx="2"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/>',
+ret:'<path d="M9 14l-4-4 4-4M5 10h9a5 5 0 0 1 0 10h-4"/>',shield:'<path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+tag:'<path d="M20.5 12.5L12 21 3 12V4h8l9.5 8.5z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+spark:'<path d="M12 3l1.9 5.4L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.6z"/>',
+home:'<path d="M3 11l9-8 9 8M5.5 9.5V21h13V9.5"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 21v-8"/>',
+users:'<circle cx="9" cy="8.5" r="3.4"/><path d="M2.8 20c1.2-3.2 3.7-4.8 6.2-4.8s5 1.6 6.2 4.8"/><circle cx="17" cy="9.5" r="2.8"/><path d="M16 15.4c2.3.2 4.3 1.7 5.3 4.6"/>',
+msg:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/>',
+chart:'<path d="M4 20V11M10 20V5M16 20v-6M20 20H2.5"/>',edit:'<path d="M12 20h9M16.5 3.5l4 4L7 21H3v-4L16.5 3.5z"/>',
+check:'<path d="M5 13l4 4L19 7"/>',pin:'<path d="M12 21.5S5 15.6 5 10a7 7 0 0 1 14 0c0 5.6-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/>',
+phone:'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+insta:'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/>',
+fb:'<path d="M17.5 3h-2.8a4.8 4.8 0 0 0-4.8 4.8V11H7v3.6h2.9V21h3.7v-6.4h3l.7-3.6h-3.7V8a1.2 1.2 0 0 1 1.2-1.2h2.7z"/>',
+tiktok:'<path class="f" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.8 5.8 0 1 0 5 5.7V8.9a7.3 7.3 0 0 0 4.3 1.4V7.2a4.3 4.3 0 0 1-3.3-1.4z"/>',
+pin2:'<path class="f" d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.1-.9 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.1-1.9 3.1-4.6 0-2.4-1.7-4.1-4.2-4.1a4.3 4.3 0 0 0-4.5 4.3c0 .9.3 1.8.8 2.3l.1.3-.3 1.1c0 .2-.2.2-.4.1-1.2-.6-2-2.4-2-3.9 0-3.2 2.3-6.1 6.6-6.1 3.5 0 6.2 2.5 6.2 5.8 0 3.4-2.2 6.2-5.2 6.2-1 0-2-.5-2.3-1.2l-.6 2.4c-.2.9-.8 2-1.2 2.6A10 10 0 1 0 12 2z"/>',
+logout:'<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/>',
+card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 14.5h4"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 9h18M16 13.5h2"/>',
+alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.4v.2"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',
+zoom:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8.5v5M8.5 11h5"/>',
+arrowR:'<path d="M4.5 12h15M13.5 6l6 6-6 6"/>',leaf:'<path d="M5 21c0-9 7-16 16-16 0 9-7 16-16 16z"/><path d="M5 21c3-6 8-11 13-13"/>',
+gift:'<rect x="3.5" y="8" width="17" height="4"/><rect x="5" y="12" width="14" height="9"/><path d="M12 8v13M12 8s-4 .2-4-2.6C8 3.4 11 3 12 8zM12 8s4 .2 4-2.6C16 3.4 13 3 12 8z"/>',
+upload:'<path d="M12 16V4M6.5 9.5L12 4l5.5 5.5M4 20h16"/>',google:'<path class="f" d="M21.35 11.1H12v2.9h5.35c-.5 2.4-2.6 3.7-5.35 3.7a5.7 5.7 0 1 1 0-11.4c1.45 0 2.77.52 3.8 1.4l2.2-2.2A8.9 8.9 0 1 0 12 21c5.1 0 8.9-3.6 8.9-8.7 0-.4-.05-.8-.15-1.2z"/>'};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+$$('[data-icon]').forEach(el=>el.innerHTML=ic(el.dataset.icon));
+
+/* ---------- images ---------- */
+const U='https://image.qwenlm.ai/public_source/3aa80eb0-3b1e-406d-a0d7-7deb36d83fbe/';
+const IMG={hero:U+'16c286567-3224-4011-8e5f-49be70261d8a.png',living:U+'12ba53901-7525-4324-87f1-83d36d8fd3e6.png',bedroom:U+'1353e0858-817b-4b9d-a542-bb01ae47f3ce.png',lighting:U+'1ce5553e6-be55-4889-9113-daaccfee6265.png',wall:U+'1fc7ff6e1-59e7-4fb4-87a7-bd3c3529e5db.png',cushions:U+'1bfbeacaf-db70-409b-af8b-63ca894a25da.png',plants:U+'1334b2375-50f0-4abc-bfb1-8eb0f3b402b0.png',candles:U+'10a817ed6-cd6e-4821-ac63-2b956e9f7989.png',storage:U+'153fb7cc7-dc7a-4589-aca7-930f5c261d8a.png',kitchen:U+'1cfdfaad6-9e95-4747-aa71-ef50ec0123e6.png',furniture:U+'1b9df30af-b860-4bec-a6f5-2e83b3900222.png',gifts:U+'1633ffd8d-b472-497a-95ae-039d4e2ee4e4.png',vase:U+'1c4186220-71c8-43ba-89ad-5e7f45893087.png',candleTrio:U+'18b825175-1a76-4e7a-bf0c-914a7aab7cb1.png',cushionSet:U+'14c985bc4-7b71-44c2-af79-f9050eff4356.png',canvas:U+'1d5855abd-196b-41b4-85ee-0e5ceb256f3e.png',lamp:U+'1b1804f92-a224-4559-85a1-664adb980cbd.png',monstera:U+'14ee4f8d2-ff91-4863-a024-c44520ce7ce4.png',mirror:U+'1bdee4622-52fd-4dab-afa7-b10283846347.png',organizer:U+'147fd9639-1d41-4305-9ae6-aa7472dbbf9b.png',pillow:U+'1090bd490-922d-43af-a503-7bdc26495c23.png',wallhang:U+'148a64827-2215-40bb-a4d5-5e2fe6f4c366.png',fairy:U+'18cdfc441-4ba3-4a79-8406-c0c4d19de52c.png',dinner:U+'18827ee9c-5ed7-4061-9027-f3721d2b3790.png',soy:U+'1ba110428-e073-4eef-a6a3-78e0fa2d46f0.png',shelves:U+'18aa005bf-1cb7-45e2-8b07-fa1e09da2b44.png',bedside:U+'135bc4cf0-353e-44a1-b8a5-6ca88dbecd0e.png',pots:U+'1804b58fa-2cde-4137-94b8-82fde1ee0042.png',coasters:U+'12bfeb93c-ace1-40a2-a315-b4f52f2b3790.png',baskets:U+'148ef9a9b-2877-4963-94b9-4056b882a857.png'};
+
+/* ---------- catalog data ---------- */
+const CATS=[
+{slug:'living',name:'Living Room',img:IMG.living},{slug:'bedroom',name:'Bedroom',img:IMG.bedroom},{slug:'lighting',name:'Lighting',img:IMG.lighting},{slug:'wall',name:'Wall Décor',img:IMG.wall},{slug:'cushions',name:'Cushions & Textiles',img:IMG.cushions},{slug:'plants',name:'Plants & Pots',img:IMG.plants},{slug:'candles',name:'Candles',img:IMG.candles},{slug:'storage',name:'Storage & Organization',img:IMG.storage},{slug:'kitchen',name:'Kitchen Décor',img:IMG.kitchen},{slug:'furniture',name:'Furniture Accessories',img:IMG.furniture},{slug:'gifts',name:'Gifts',img:IMG.gifts}];
+const catName=s=>(CATS.find(c=>c.slug===s)||{}).name||s;
+const SEED=[
+{id:'p1',name:'Aurel Ceramic Vase',cat:'living',price:1499,old:1899,rating:4.8,rc:124,stock:26,sold:340,isNew:false,best:true,colors:['Cream','Taupe','Sage'],img:IMG.vase,desc:'A sculptural matte ceramic vase with soft organic curves. Hand-finished in a warm neutral glaze, it looks beautiful alone or styled with dried grasses.',specs:{Material:'Stoneware ceramic',Height:'28 cm',Finish:'Matte glaze',Care:'Wipe with dry cloth'}},
+{id:'p2',name:'Ember Candle Trio',cat:'candles',price:899,old:1199,rating:4.7,rc:210,stock:40,sold:520,isNew:false,best:true,colors:['Ivory'],img:IMG.candleTrio,desc:'Three hand-poured ivory pillar candles with rustic texture, each seated in a reusable ceramic holder. Clean, slow burn.',specs:{Material:'Paraffin-soy blend',Burn:'~20 hrs each',Includes:'3 candles + holders',Scent:'Unscented'}},
+{id:'p3',name:'Cloud Cushion Set (4 pc)',cat:'cushions',price:2299,old:2899,rating:4.9,rc:89,stock:18,sold:260,isNew:true,best:false,colors:['Pastel Mix'],img:IMG.cushionSet,desc:'Four plush velvet cushions in cream, sage, soft blue and lavender — an instant refresh for any sofa or bed.',specs:{Size:'45 × 45 cm each',Fabric:'Soft velvet',Fill:'PP cotton inserts',Cover:'Removable, zippered'}},
+{id:'p4',name:'Aura Abstract Canvas',cat:'wall',price:3499,old:null,rating:4.6,rc:67,stock:12,sold:150,isNew:true,best:false,colors:['Blue / Sage'],img:IMG.canvas,desc:'A hand-finished abstract canvas in soft blues, sage and charcoal with delicate gold-leaf accents. Gallery-wrapped and ready to hang.',specs:{Size:'60 × 80 cm',Canvas:'Cotton, gallery wrap',Frame:'Internal wood',Hang:'Hook included'}},
+{id:'p5',name:'Lumina Table Lamp',cat:'lighting',price:4999,old:5999,rating:4.8,rc:143,stock:15,sold:310,isNew:false,best:true,colors:['Cream'],img:IMG.lamp,desc:'A ceramic base with a pleated linen shade that casts the warmest evening glow. The quiet hero of any side table.',specs:{Height:'52 cm',Shade:'Pleated linen',Bulb:'E27 (included)',Cable:'1.8 m with switch'}},
+{id:'p6',name:'Monstera Deliciosa',cat:'plants',price:1299,old:null,rating:4.7,rc:156,stock:22,sold:400,isNew:false,best:true,colors:['White Pot','Terra Pot'],img:IMG.monstera,desc:'A lush, easy-care monstera delivered potted and ready to thrive. Adds instant jungle calm to bright corners.',specs:{Height:'45–60 cm',Pot:'Ceramic, 16 cm',Light:'Bright indirect',Water:'Weekly'}},
+{id:'p7',name:'Arch Gold Mirror',cat:'wall',price:6999,old:8499,rating:4.9,rc:58,stock:8,sold:120,isNew:false,best:true,colors:['Gold'],img:IMG.mirror,desc:'A full-length arched mirror with a slim brushed-gold frame. Lean it or mount it — either way, it enlarges and brightens your space.',specs:{Size:'60 × 160 cm',Frame:'Brushed gold metal',Glass:'5 mm HD',Mount:'Wall hooks included'}},
+{id:'p8',name:'Bamboo Desk Organizer',cat:'storage',price:1799,old:null,rating:4.5,rc:92,stock:30,sold:210,isNew:true,best:false,colors:['Natural'],img:IMG.organizer,desc:'Tiered bamboo organizer with compartments for pens, notes and everyday carry. Keeps desks and vanities beautifully tidy.',specs:{Material:'Natural bamboo',Size:'50 × 18 × 16 cm',Tiers:'2 levels',Finish:'Water-resistant lacquer'}},
+{id:'p9',name:'Velvet Cloud Pillow',cat:'cushions',price:999,old:1299,rating:4.6,rc:201,stock:35,sold:480,isNew:false,best:false,colors:['Dusty Blue','Sage','Lavender','Cream'],img:IMG.pillow,desc:'A single oversized velvet pillow in rich, muted tones. Mix colors to build your perfect cozy corner.',specs:{Size:'50 × 50 cm',Fabric:'Velvet',Fill:'Included',Cover:'Removable'}},
+{id:'p10',name:'Boho Wall Hanging',cat:'wall',price:2499,old:null,rating:4.7,rc:74,stock:14,sold:160,isNew:true,best:false,colors:['Cream / Beige'],img:IMG.wallhang,desc:'Hand-knotted macramé on a natural driftwood rod. Soft texture and artisan character for bedrooms and reading nooks.',specs:{Width:'40 cm',Length:'70 cm',Material:'Cotton cord, driftwood',Style:'Handmade boho'}},
+{id:'p11',name:'Willow Fairy Lights',cat:'lighting',price:799,old:999,rating:4.5,rc:312,stock:50,sold:620,isNew:false,best:true,colors:['Warm White'],img:IMG.fairy,desc:'3 m of warm-white LED fairy lights on silver wire. Jar them, drape them, dream under them.',specs:{Length:'3 m, 30 LEDs',Power:'USB + battery',Modes:'Steady / twinkle',Heat:'Cool to touch'}},
+{id:'p12',name:'Terra Dinnerware Set',cat:'kitchen',price:3999,old:4599,rating:4.8,rc:63,stock:10,sold:140,isNew:true,best:false,colors:['Terracotta'],img:IMG.dinner,desc:'A 12-piece stoneware dinner set in warm terracotta tones — rustic outside, silky inside. Everyday meals, elevated.',specs:{Pieces:'12 (plates + bowls)',Material:'Stoneware',Safe:'Microwave & dishwasher',Glaze:'Lead-free'}},
+{id:'p13',name:'Serene Soy Candle',cat:'candles',price:649,old:null,rating:4.6,rc:188,stock:60,sold:350,isNew:false,best:false,colors:['Amber Jar'],img:IMG.soy,desc:'A single-origin soy candle in an amber jar with wooden lid. Notes of sandalwood, vanilla and soft musk.',specs:{Burn:'~45 hrs',Wax:'100% soy',Wick:'Cotton',Size:'220 g'}},
+{id:'p14',name:'Floating Oak Shelves (3 pc)',cat:'furniture',price:2899,old:null,rating:4.7,rc:95,stock:16,sold:190,isNew:false,best:false,colors:['Oak'],img:IMG.shelves,desc:'Three solid oak floating shelves with rounded edges and hidden brackets. Display plants, art and keepsakes cleanly.',specs:{Material:'Solid oak',Size:'40 × 15 cm each',Load:'6 kg per shelf',Fixings:'Included'}},
+{id:'p15',name:'Dream Glow Bedside Lamp',cat:'bedroom',price:3799,old:4299,rating:4.8,rc:112,stock:12,sold:230,isNew:true,best:false,colors:['Opal White'],img:IMG.bedside,desc:'A mushroom-shaped opal glass lamp with a soft dimmable glow — made for slow nights and good books.',specs:{Height:'30 cm',Glass:'Opal white',Dim:'Touch, 3 levels',Bulb:'LED included'}},
+{id:'p16',name:'Terracotta Pot Duo',cat:'plants',price:599,old:799,rating:4.5,rc:240,stock:45,sold:510,isNew:false,best:false,colors:['Terracotta'],img:IMG.pots,desc:'Two rustic terracotta pots with drainage — perfect for succulents, cacti and small herbs.',specs:{Sizes:'10 & 12 cm',Drainage:'Yes, with hole',Material:'Fired terracotta',Set:'2 pots'}},
+{id:'p17',name:'Marble Coaster Set',cat:'kitchen',price:1199,old:null,rating:4.6,rc:133,stock:28,sold:270,isNew:false,best:false,colors:['White / Gold'],img:IMG.coasters,desc:'Six white marble coasters rimmed in gold. Protects surfaces, flatters every mug.',specs:{Pieces:'6',Diameter:'10 cm',Material:'Marble + gold rim',Base:'Felt backing'}},
+{id:'p18',name:'Rattan Basket Pair',cat:'storage',price:1499,old:1899,rating:4.7,rc:81,stock:20,sold:180,isNew:false,best:false,colors:['Natural'],img:IMG.baskets,desc:'Two hand-woven rattan baskets with sturdy handles — for throws, plants, toys or anything that wanders.',specs:{Sizes:'30 & 24 cm',Material:'Natural rattan',Handles:'Wrapped cane',Set:'2 baskets'}},
+{id:'p19',name:'Aura Gift Hamper',cat:'gifts',price:2999,old:null,rating:4.9,rc:47,stock:9,sold:90,isNew:true,best:false,colors:['Signature'],img:IMG.gifts,desc:'Our signature hamper: soy candle, bud vase and linen-wrapped surprises in a reusable woven box. Gift-ready, always.',specs:{Box:'Woven, reusable',Includes:'Candle, vase + 3 treats',Wrap:'Linen ribbon',Card:'Free gift note'}},
+{id:'p20',name:'Lavender Knit Bed Throw',cat:'bedroom',price:1899,old:2299,rating:4.6,rc:69,stock:17,sold:130,isNew:false,best:false,colors:['Lavender','Beige'],img:IMG.bedroom,desc:'A chunky-knit throw in calming lavender. Drape it over linen bedding for instant hygge.',specs:{Size:'130 × 170 cm',Knit:'Chunky acrylic-wool',Wash:'Cold hand wash',Feel:'Ultra soft'}}];
+
+const SEED_REVIEWS={p1:[{n:'Ayesha K.',r:5,t:'Looks even better in person. The matte finish is so classy on my console.',d:'2026-07-02'},{n:'Hamza S.',r:5,t:'Sturdy, well-packed, delivered to Islamabad in 4 days.',d:'2026-06-18'}],p3:[{n:'Fatima R.',r:5,t:'The velvet quality is unreal for this price. My sofa looks like a magazine cover.',d:'2026-07-21'},{n:'Mahnoor A.',r:4,t:'Beautiful colors, slightly firmer than expected but lovely.',d:'2026-06-30'}],p5:[{n:'Bilal T.',r:5,t:'The warmest light. Packaging was premium and setup took a minute.',d:'2026-07-11'}],p6:[{n:'Zainab Q.',r:5,t:'Arrived healthy with gorgeous leaves. Very happy plant mom.',d:'2026-07-25'},{n:'Ali M.',r:4,t:'Good size plant, pot is cute. One leaf had minor transit damage.',d:'2026-06-12'}],p7:[{n:'Sana J.',r:5,t:'Transformed my bedroom. The gold frame is elegant, not flashy.',d:'2026-07-05'}]};
+const SEED_COUPONS=[{code:'HOME10',type:'percent',value:10,active:true},{code:'WELCOME500',type:'fixed',value:500,active:true}];
+const CITIES=['Faisalabad','Lahore','Islamabad','Rawalpindi','Karachi','Multan','Peshawar','Quetta','Sialkot','Gujranwala'];
+const PROVINCES=['Punjab','Sindh','Khyber Pakhtunkhwa','Balochistan','Gilgit-Baltistan','Azad Kashmir','Islamabad ICT'];
+const FAQS=[
+{q:'How long does delivery take?',a:'Standard delivery takes 3–7 working days across Pakistan. Major cities like Lahore, Karachi and Islamabad usually receive orders within 3–4 working days.'},
+{q:'Do you offer Cash on Delivery?',a:'Yes! Cash on Delivery is available on all orders across Pakistan. You can also pay via bank transfer, card or online wallets at checkout.'},
+{q:'What is your return policy?',a:'We offer easy 7-day returns. If your item arrives damaged or defective, contact us within 7 days and we will replace or refund it — no questions asked.'},
+{q:'Can I cancel my order?',a:'Orders can be cancelled free of charge before they are shipped. Once shipped, you can simply refuse the parcel or use our easy return process.'},
+{q:'How can I track my order?',a:'After checkout you receive an order number. Track status anytime from Account → My Orders, or message our support team with your order ID.'},
+{q:'Do you deliver all over Pakistan?',a:'Yes, we deliver to 50+ cities including Karachi, Lahore, Islamabad, Faisalabad, Multan, Peshawar, Quetta and more via trusted couriers.'},
+{q:'How can I contact customer support?',a:'Email hello@homeaura.pk or call +92 300 1234567, Monday to Saturday, 9am–6pm. We usually reply within a few hours.'}];
+const TESTIMONIALS=[
+{n:'Ayesha Khan',c:'Lahore',r:5,t:'HomeAura completely transformed my lounge. The quality feels far more premium than the prices — and delivery was quicker than promised.'},
+{n:'Hamza Sheikh',c:'Islamabad',r:5,t:'Ordered the arch mirror and two lamps. Packaging was seriously careful, everything arrived perfect. This is my go-to décor store now.'},
+{n:'Fatima Raza',c:'Karachi',r:4,t:'Beautiful products and lovely customer support. The cushion set colors are exactly like the photos. Will order again InshaAllah!'}];
+
+/* ---------- state ---------- */
+let products=DB.get('products',null); if(!products){products=SEED;DB.set('products',products)}
+let coupons=DB.get('coupons',null); if(!coupons){coupons=SEED_COUPONS;DB.set('coupons',coupons)}
+let reviews=DB.get('reviews',null); if(!reviews){reviews=SEED_REVIEWS;DB.set('reviews',reviews)}
+let cart=DB.get('cart',[]), wish=DB.get('wish',[]), session=DB.get('session',null);
+let settings=DB.get('settings',{shipFee:200,freeOver:5000,eta:'3–7 working days'});
+let messages=DB.get('messages',[]), news=DB.get('news',[]);
+let users=DB.get('users',null);
+if(!users){users=[{id:'u1',name:'Demo Customer',email:'demo@homeaura.pk',phone:'0300 1234567',pass:hash('demo123'),created:'2026-01-10',addresses:[{label:'Home',province:'Punjab',city:'Lahore',area:'DHA Phase 5',address:'House 42, Street 11',postal:'54000'}],pays:[{type:'Cash on Delivery',label:'COD — pay at your door'}]}];DB.set('users',users)}
+let orders=DB.get('orders',null);
+if(!orders){const d=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+orders=[
+{id:'o6',no:'HA-1061',date:d(2),name:'Demo Customer',email:'demo@homeaura.pk',phone:'0300 1234567',addr:{province:'Punjab',city:'Lahore',area:'DHA Phase 5',address:'House 42, Street 11',postal:'54000'},items:[{id:'p3',name:'Cloud Cushion Set (4 pc)',price:2299,qty:1,img:IMG.cushionSet,color:'Pastel Mix'},{id:'p13',name:'Serene Soy Candle',price:649,qty:2,img:IMG.soy,color:'Amber Jar'}],sub:3597,ship:200,disc:0,coupon:null,total:3797,pay:'Cash on Delivery',status:'Pending'},
+{id:'o5',no:'HA-1052',date:d(6),name:'Demo Customer',email:'demo@homeaura.pk',phone:'0300 1234567',addr:{province:'Punjab',city:'Lahore',area:'DHA Phase 5',address:'House 42, Street 11',postal:'54000'},items:[{id:'p5',name:'Lumina Table Lamp',price:4999,qty:1,img:IMG.lamp,color:'Cream'}],sub:4999,ship:0,disc:500,coupon:'WELCOME500',total:4499,pay:'Card Payment',status:'Shipped'},
+{id:'o4',no:'HA-1038',date:d(15),name:'Demo Customer',email:'demo@homeaura.pk',phone:'0300 1234567',addr:{province:'Punjab',city:'Lahore',area:'Gulberg III',address:'18-B Main Boulevard',postal:'54660'},items:[{id:'p1',name:'Aurel Ceramic Vase',price:1499,qty:1,img:IMG.vase,color:'Cream'},{id:'p11',name:'Willow Fairy Lights',price:799,qty:1,img:IMG.fairy,color:'Warm White'}],sub:2298,ship:200,disc:0,coupon:null,total:2498,pay:'Cash on Delivery',status:'Delivered'},
+{id:'o3',no:'HA-1024',date:d(38),name:'Sana Jawad',email:'sana@example.com',phone:'0301 2223344',addr:{province:'Sindh',city:'Karachi',area:'Clifton',address:'Flat 7, Sea View',postal:'75600'},items:[{id:'p7',name:'Arch Gold Mirror',price:6999,qty:1,img:IMG.mirror,color:'Gold'}],sub:6999,ship:0,disc:0,coupon:null,total:6999,pay:'Bank Transfer',status:'Delivered'},
+{id:'o2',no:'HA-1017',date:d(66),name:'Bilal Tariq',email:'bilal@example.com',phone:'0333 8887766',addr:{province:'Islamabad ICT',city:'Islamabad',area:'F-10 Markaz',address:'House 9',postal:'44000'},items:[{id:'p12',name:'Terra Dinnerware Set',price:3999,qty:1,img:IMG.dinner,color:'Terracotta'},{id:'p17',name:'Marble Coaster Set',price:1199,qty:1,img:IMG.coasters,color:'White / Gold'}],sub:5198,ship:0,disc:520,coupon:'HOME10',total:4678,pay:'Cash on Delivery',status:'Delivered'},
+{id:'o1',no:'HA-1009',date:d(95),name:'Mahnoor Ali',email:'mahnoor@example.com',phone:'0345 5556677',addr:{province:'Punjab',city:'Faisalabad',area:'Peoples Colony',address:'House 120',postal:'38000'},items:[{id:'p2',name:'Ember Candle Trio',price:899,qty:2,img:IMG.candleTrio,color:'Ivory'},{id:'p18',name:'Rattan Basket Pair',price:1499,qty:1,img:IMG.baskets,color:'Natural'}],sub:3297,ship:200,disc:0,coupon:null,total:3497,pay:'Cash on Delivery',status:'Delivered'}];
+DB.set('orders',orders)}
+const ADMIN={email:'admin@homeaura.pk',pass:hash('admin123')};
+const save=()=>{DB.set('cart',cart);DB.set('wish',wish)};
+const prod=id=>products.find(p=>p.id===id);
+const saveP=()=>DB.set('products',products);
+
+/* ---------- toasts ---------- */
+function toast(msg,type='success'){const t=document.createElement('div');t.className='toast '+type;
+t.innerHTML=`<span class="t-ic">${ic(type==='success'?'check':type==='error'?'alert':'info')}</span><span>${esc(msg)}</span>`;
+$('#toasts').appendChild(t);requestAnimationFrame(()=>t.classList.add('show'));
+setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),450)},3200);
+while($$('#toasts .toast').length>3)$('#toasts .toast').remove()}
+
+/* ---------- badges / cart core ---------- */
+function updateBadges(){const cq=cart.reduce((s,i)=>s+i.qty,0);const cb=$('#cartCount'),wb=$('#wishCount');
+cb.textContent=cq;cb.classList.toggle('zero',!cq);wb.textContent=wish.length;wb.classList.toggle('zero',!wish.length);
+$('#dwCount').textContent=cq?`(${cq} item${cq>1?'s':''})`:''}
+function bump(el){const b=$(el);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function totals(){const sub=cart.reduce((s,i)=>s+(prod(i.id)?.price||0)*i.qty,0);
+const cp=coupons.find(c=>c.code===DB.get('coupon','')&&c.active);
+let disc=0;if(cp)disc=cp.type==='percent'?Math.round(sub*cp.value/100):Math.min(cp.value,sub);
+const ship=cart.length?(sub>=settings.freeOver?0:settings.shipFee):0;
+return{sub,disc,ship,total:Math.max(0,sub-disc)+ship,cp:cp?.code||null}}
+function cartAdd(id,qty=1,color=null,open=false){const p=prod(id);if(!p)return;
+if(p.stock<=0){toast('Sorry, this product is out of stock.','error');return}
+color=color||p.colors[0];const it=cart.find(i=>i.id===id&&i.color===color);
+if(it){if(it.qty+qty>p.stock){toast(`Only ${p.stock} in stock.`,'error');return}it.qty+=qty}
+else cart.push({id,qty:Math.min(qty,p.stock),color});
+save();updateBadges();bump('#cartCount');renderCart();toast('Product added to cart successfully!');if(open)openDrawer()}
+function cartSet(id,color,d){const it=cart.find(i=>i.id===id&&i.color===color);if(!it)return;
+it.qty+=d;const st=prod(id)?.stock||99;if(it.qty>st){it.qty=st;toast(`Only ${st} in stock.`,'error')}
+if(it.qty<=0)cart=cart.filter(i=>i!==it);save();updateBadges();renderCart()}
+function wishToggle(id){const on=wish.includes(id);
+if(on){wish=wish.filter(w=>w!==id);toast('Removed from wishlist.','info')}else{wish.push(id);toast('Added to wishlist!')}
+DB.set('wish',wish);updateBadges();bump('#wishCount');
+$$(`[data-wish="${id}"]`).forEach(b=>{b.classList.toggle('wished',!on);b.classList.add('heart-pop');setTimeout(()=>b.classList.remove('heart-pop'),500)});
+if(location.hash.startsWith('#/wishlist'))render()}
+
+/* ---------- drawer ---------- */
+function openDrawer(){renderCart();document.body.classList.add('drawer-open')}
+function renderCart(){const body=$('#dwBody'),foot=$('#dwFoot');if(!body)return;
+if(!cart.length){body.innerHTML=`<div class="empty">${ic('bag')}<h3 class="serif" style="font-size:20px;margin-bottom:8px">Your cart is empty</h3><p style="margin-bottom:20px">Let's fill it with something beautiful.</p><button class="btn sage" data-act="close-all" onclick="location.hash='#/shop'">Start Shopping</button></div>`;foot.innerHTML='';return}
+body.innerHTML=cart.map(i=>{const p=prod(i.id);if(!p)return'';return`<div class="ci"><img src="${p.img}" alt="${esc(p.name)}"><div class="ci-in"><div class="ci-name">${esc(p.name)}</div><div class="ci-meta">${esc(i.color)} · ${fmt(p.price)}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="qty"><button data-act="c-dec" data-id="${i.id}" data-color="${esc(i.color)}" aria-label="Decrease">${ic('minus')}</button><b>${i.qty}</b><button data-act="c-inc" data-id="${i.id}" data-color="${esc(i.color)}" aria-label="Increase">${ic('plus')}</button></span><b style="font-size:14px">${fmt(p.price*i.qty)}</b></div></div><button class="icon-btn" data-act="c-rm" data-id="${i.id}" data-color="${esc(i.color)}" aria-label="Remove">${ic('trash')}</button></div>`}).join('');
+const t=totals();
+foot.innerHTML=`<div class="coupon-row"><input id="dwCoupon" placeholder="Coupon code" value="${t.cp||''}"><button class="btn ghost sm" data-act="coupon-apply">Apply</button></div>
+${t.disc?`<div class="trow"><span>Coupon (${t.cp})</span><span style="color:var(--saged);font-weight:700">−${fmt(t.disc)}</span></div>`:''}
+<div class="trow"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+<div class="trow"><span>Shipping</span>${t.ship?`<span>${fmt(t.ship)}</span>`:`<span class="free">FREE</span>`}</div>
+<div class="trow total"><span>Total</span><span>${fmt(t.total)}</span></div>
+${t.ship?`<p style="font-size:12px;color:var(--saged);margin:6px 0 2px">Add ${fmt(settings.freeOver-t.sub)} more for FREE delivery 🚚</p>`:''}
+<button class="btn sage wide" style="margin-top:12px" data-act="goto-checkout">Proceed to Checkout ${ic('arrowR')}</button>
+<div style="display:flex;justify-content:space-between;margin-top:12px"><button class="mini-btn" data-act="close-all" onclick="location.hash='#/shop'">Continue Shopping</button><button class="mini-btn danger" data-act="c-clear">${ic('trash')} Clear Cart</button></div>`}
+function applyCoupon(code,ctx){code=(code||'').trim().toUpperCase();
+if(!code){DB.del('coupon');renderCart();return}
+const c=coupons.find(x=>x.code===code&&x.active);
+if(!c){toast('Invalid or inactive coupon code.','error');return}
+DB.set('coupon',code);toast(`Coupon ${code} applied!`);if(ctx==='co')renderSummary();else renderCart()}
+
+/* ---------- search ---------- */
+function doSearch(q){const s=q.trim().toLowerCase();const box=$('#searchRes');
+if(!s){box.innerHTML='';return}
+const res=products.filter(p=>(p.name+' '+catName(p.cat)+' '+p.desc).toLowerCase().includes(s));
+if(!res.length){box.innerHTML=`<div class="empty" style="padding:26px">${ic('search')}<p>No products found for “${esc(q)}”.</p></div>`;return}
+box.innerHTML=res.slice(0,6).map(p=>`<a href="#/product/${p.id}" style="display:flex;gap:12px;align-items:center;padding:9px;border-radius:13px;transition:.2s" onmouseover="this.style.background='var(--cream2)'" onmouseout="this.style.background=''"><img src="${p.img}" style="width:48px;height:48px;border-radius:11px;object-fit:cover" alt="${esc(p.name)}"><span style="flex:1"><b style="font-size:14px">${esc(p.name)}</b><br><small style="color:var(--ink2)">${catName(p.cat)}</small></span><b style="font-size:13.5px">${fmt(p.price)}</b></a>`).join('')+`<button class="btn ghost sm wide" style="margin-top:10px" onclick="location.hash='#/shop?q=${encodeURIComponent(q)}';closeAll()">See all ${res.length} results ${ic('arrowR')}</button>`}
+
+/* ---------- shared UI ---------- */
+const stars=r=>`<span class="stars">${[1,2,3,4,5].map(i=>`<svg class="ic ${i<=Math.round(r)?'on f':'f'}" viewBox="0 0 24 24" style="stroke:none">${IC.star}</svg>`).join('')}<small>${r.toFixed(1)}</small></span>`;
+function pcard(p){const off=p.old?Math.round((1-p.price/p.old)*100):0;const w=wish.includes(p.id);
+return`<article class="pcard rv"><div class="pc-img" data-act="open" data-id="${p.id}">
+<div class="pc-badges">${p.old?`<span class="badge sale">-${off}%</span>`:''}${p.isNew?'<span class="badge new">New</span>':''}${p.stock<=0?'<span class="badge out">Out of stock</span>':''}</div>
+<div class="pc-acts"><button class="icon-btn ${w?'wished':''}" data-wish="${p.id}" data-act="wish" data-id="${p.id}" aria-label="Wishlist">${ic('heart')}</button><button class="icon-btn" data-act="qv" data-id="${p.id}" aria-label="Quick view">${ic('eye')}</button></div>
+<img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><button class="btn sm light pc-qv" data-act="qv" data-id="${p.id}">${ic('eye')} Quick View</button></div>
+<div class="pc-body"><span class="pc-cat">${catName(p.cat)}</span><h3 class="pc-name" data-act="open" data-id="${p.id}">${esc(p.name)}</h3>
+${stars(p.rating)}<small style="color:var(--ink2);margin-top:-3px">${p.rc} reviews</small>
+<div class="pc-price"><span class="price">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span>`:''}</div>
+<button class="btn sm wide pc-add" data-act="add" data-id="${p.id}" ${p.stock<=0?'disabled':''}>${ic('bag')} Add to Cart</button></div></article>`}
+function reveal(scope){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv:not(.in)',scope||document).forEach(el=>io.observe(el))}
+function animNums(scope){$$('.num[data-n]',scope).forEach(el=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const to=parseFloat(el.dataset.n),dec=el.dataset.dec?1:0,t0=performance.now();
+const step=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=(to*(1-Math.pow(1-k,3))).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,',')+(el.dataset.suf||'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}},{threshold:.4});io.observe(el)})}
+
+/* ================= VIEWS ================= */
+function vHome(){return`
+<section class="hero"><div class="hero-bg"><img src="${IMG.hero}" alt="Cozy premium living room styled by HomeAura"></div>
+<div class="float-chip fc1">${ic('truck')} Free delivery over ${fmt(settings.freeOver)}</div>
+<div class="float-chip fc2">${ic('spark')} New Season Arrivals</div>
+<div class="float-chip fc3">${ic('shield')} 7-Day Easy Returns</div>
+<div class="wrap"><div class="hero-in">
+<span class="eyebrow rv">Premium Home Décor · Pakistan</span>
+<h1 class="rv" style="--d:.1s">Make Your Space <em>Feel Like Home.</em></h1>
+<p class="rv" style="--d:.2s">Discover beautiful décor pieces designed to bring comfort, style and personality into every corner.</p>
+<div class="hero-cta rv" style="--d:.3s"><a class="btn lg sage" href="#/shop">Shop Now ${ic('arrowR')}</a><a class="btn lg ghost" href="#/categories">Explore Collection</a></div>
+<div class="hero-stats rv" style="--d:.45s"><div class="hstat"><b class="num" data-n="500" data-suf="+">0</b><span>Décor Pieces</span></div><div class="hstat"><b class="num" data-n="10000" data-suf="+">0</b><span>Happy Homes</span></div><div class="hstat"><b class="num" data-n="4.8" data-dec="1" data-suf="/5">0</b><span>Avg. Rating</span></div></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+<div class="sec-head center rv"><span class="eyebrow">Curated For You</span><h2>Featured Categories</h2><p>From cozy corners to statement walls — explore décor by room and mood.</p></div>
+<div class="cat-grid">${CATS.slice(0,8).map((c,i)=>`<a class="cat-card rv" style="--d:${i*.06}s" href="#/shop?cat=${c.slug}"><div class="cc-img"><img src="${c.img}" alt="${c.name} décor" loading="lazy"></div><div class="cc-body"><div><h3>${c.name}</h3><small>${products.filter(p=>p.cat===c.slug).length}+ products</small></div><span class="cc-go">${ic('arrowR')}</span></div></a>`).join('')}</div>
+<div style="text-align:center;margin-top:34px" class="rv"><a class="btn ghost" href="#/categories">View All Categories</a></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head rv" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px"><div><span class="eyebrow">Just Landed</span><h2 style="margin-bottom:0">New Arrivals</h2></div><a class="btn ghost sm" href="#/shop?new=1">View All ${ic('arrowR')}</a></div>
+<div class="pgrid">${products.filter(p=>p.isNew).slice(0,4).map(pcard).join('')}</div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="offer rv"><img src="${IMG.lighting}" alt="Warm lamp lighting sale" loading="lazy"><div class="offer-in"><span class="eyebrow">Limited Time Offer</span><h2>Refresh Your Space — Up to 30% Off</h2><p>Warm up your home with sale prices on lamps, candles, mirrors and more.</p><a class="btn light lg" href="#/shop?sale=1">Shop Sale ${ic('arrowR')}</a></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head rv" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px"><div><span class="eyebrow">Customer Favourites</span><h2 style="margin-bottom:0">Best Sellers</h2></div><a class="btn ghost sm" href="#/shop?best=1">View All ${ic('arrowR')}</a></div>
+<div class="pgrid">${products.filter(p=>p.best).slice(0,4).map(pcard).join('')}</div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head center rv"><span class="eyebrow">The HomeAura Promise</span><h2>Why Choose HomeAura</h2></div>
+<div class="ben-grid">
+<div class="ben rv">${ic('shield','')}<div class="b-ic">${ic('shield')}</div><h3>Premium Quality</h3><p>Every piece is hand-checked and crafted from materials made to last.</p></div>
+<div class="ben rv" style="--d:.1s"><div class="b-ic">${ic('tag')}</div><h3>Affordable Prices</h3><p>Designer looks at honest Pakistani prices — with regular sales.</p></div>
+<div class="ben rv" style="--d:.2s"><div class="b-ic">${ic('truck')}</div><h3>Fast Delivery</h3><p>3–7 working days to 50+ cities, with free delivery over ${fmt(settings.freeOver)}.</p></div>
+<div class="ben rv" style="--d:.3s"><div class="b-ic">${ic('ret')}</div><h3>Easy Returns</h3><p>7-day hassle-free returns and replacements on every order.</p></div>
+</div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head center rv"><span class="eyebrow">Wall of Love</span><h2>Customer Reviews</h2></div>
+<div class="rev-grid">${TESTIMONIALS.map((t,i)=>`<div class="rev rv" style="--d:${i*.1}s"><div class="rev-head"><span class="avatar" style="background:${['#7E9077','#8E82B8','#7FA3BB'][i]}">${t.n.split(' ').map(x=>x[0]).join('')}</span><div><b>${t.n}</b><br><small style="color:var(--ink2)">${t.c}</small></div></div>${stars(t.r)}<p style="margin-top:10px">“${t.t}”</p></div>`).join('')}</div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head center rv"><span class="eyebrow">@homeaura.pk</span><h2>Inspiration Gallery</h2><p>Real spaces, styled with love. Tag us to be featured.</p></div>
+<div class="gal-grid">${[IMG.hero,IMG.plants,IMG.candles,IMG.bedroom,IMG.kitchen,IMG.living].map((g,i)=>`<div class="gal rv" style="--d:${i*.06}s" data-act="gal" data-img="${g}"><img src="${g}" alt="Home décor inspiration ${i+1}" loading="lazy"><span class="g-ic">${ic('zoom')}</span></div>`).join('')}</div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="news rv">
+<h2>Bring More Beauty Home.</h2><p>Subscribe for new arrivals, exclusive offers and home décor inspiration.</p>
+<form data-form="newsletter" novalidate><input class="input" type="email" name="email" placeholder="Your email address" aria-label="Email"><button class="btn" type="submit">Subscribe ${ic('arrowR')}</button></form>
+</div></div></section>`}
+
+/* ---- shop ---- */
+let shopF={q:'',cat:'all',min:'',max:'',rating:0,stock:false,sale:false,sort:'featured',view:'grid'};
+function shopList(){let L=[...products];
+if(shopF.q)L=L.filter(p=>(p.name+' '+catName(p.cat)+' '+p.desc).toLowerCase().includes(shopF.q.toLowerCase()));
+if(shopF.cat!=='all')L=L.filter(p=>p.cat===shopF.cat);
+if(shopF.min)L=L.filter(p=>p.price>=+shopF.min);
+if(shopF.max)L=L.filter(p=>p.price<=+shopF.max);
+if(shopF.rating)L=L.filter(p=>p.rating>=shopF.rating);
+if(shopF.stock)L=L.filter(p=>p.stock>0);
+if(shopF.sale)L=L.filter(p=>p.old);
+const S=shopF.sort;
+if(S==='new')L.sort((a,b)=>(b.isNew-a.isNew)||(b.id>a.id?1:-1));
+else if(S==='asc')L.sort((a,b)=>a.price-b.price);
+else if(S==='desc')L.sort((a,b)=>b.price-a.price);
+else if(S==='pop')L.sort((a,b)=>b.sold-a.sold);
+else if(S==='rating')L.sort((a,b)=>b.rating-a.rating);
+else L.sort((a,b)=>(b.best-a.best)||(b.sold-a.sold));
+return L}
+function vShop(q){shopF={q:q.get('q')||'',cat:q.get('cat')||'all',min:'',max:'',rating:0,stock:false,sale:q.get('sale')==='1',sort:q.get('new')?'new':q.get('best')?'pop':'featured',view:'grid'};
+return`<div class="wrap shop-head"><div class="crumbs"><a href="#/">Home</a> / <b>Shop</b></div><h1 class="serif" style="font-size:clamp(30px,4vw,44px)">Shop All Décor</h1></div>
+<div class="wrap shop-layout">
+<aside class="filters" id="shopFilters">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 class="serif" style="font-size:19px">Filters</h3><button class="mini-btn" data-act="f-clear">Clear All</button></div>
+<div class="f-sec"><h4>Search</h4><input class="input" id="fSearch" placeholder="Search products…" value="${esc(shopF.q)}"></div>
+<div class="f-sec"><h4>Category</h4><label class="f-opt"><input type="radio" name="fcat" value="all" ${shopF.cat==='all'?'checked':''}> All Categories</label>${CATS.map(c=>`<label class="f-opt"><input type="radio" name="fcat" value="${c.slug}" ${shopF.cat===c.slug?'checked':''}> ${c.name}<small>${products.filter(p=>p.cat===c.slug).length}</small></label>`).join('')}</div>
+<div class="f-sec"><h4>Price (PKR)</h4><div class="f-row"><input class="input" id="fMin" type="number" min="0" placeholder="Min"><input class="input" id="fMax" type="number" min="0" placeholder="Max"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="mini-btn" data-act="f-price" data-min="" data-max="">Any</button><button class="mini-btn" data-act="f-price" data-min="0" data-max="1000">Under 1k</button><button class="mini-btn" data-act="f-price" data-min="1000" data-max="2500">1k–2.5k</button><button class="mini-btn" data-act="f-price" data-min="2500" data-max="5000">2.5k–5k</button><button class="mini-btn" data-act="f-price" data-min="5000" data-max="">5k+</button></div></div>
+<div class="f-sec"><h4>Rating</h4><label class="f-opt"><input type="radio" name="frate" value="0" checked> Any rating</label><label class="f-opt"><input type="radio" name="frate" value="4.5"> 4.5 & up</label><label class="f-opt"><input type="radio" name="frate" value="4"> 4.0 & up</label></div>
+<div class="f-sec"><h4>Availability</h4><label class="f-opt"><input type="checkbox" id="fStock"> In stock only</label><label class="f-opt"><input type="checkbox" id="fSale" ${shopF.sale?'checked':''}> On sale</label></div>
+</aside>
+<div>
+<div class="toolbar"><button class="btn ghost sm" data-act="f-open" style="display:none" id="fOpenBtn">${ic('filter')} Filters</button>
+<span id="shopCount" style="color:var(--ink2);font-size:13.5px"></span>
+<div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+<select class="input" id="fSort" aria-label="Sort"><option value="featured">Sort: Featured</option><option value="new">Newest</option><option value="asc">Price: Low to High</option><option value="desc">Price: High to Low</option><option value="pop">Popularity</option><option value="rating">Top Rated</option></select>
+<div class="vt"><button data-act="view" data-v="grid" class="on" aria-label="Grid view">${ic('grid')}</button><button data-act="view" data-v="list" aria-label="List view">${ic('list')}</button></div></div></div>
+<div class="chips" id="chips"></div>
+<div class="pgrid" id="shopGrid"></div>
+</div></div>`}
+function applyShop(){const L=shopList();const g=$('#shopGrid');if(!g)return;
+g.className='pgrid'+(shopF.view==='list'?' listv':'');
+$('#shopCount').textContent=`Showing ${L.length} of ${products.length} products`;
+$('#fSort').value=shopF.sort;
+const chips=[];if(shopF.q)chips.push(['q',`“${shopF.q}”`]);if(shopF.cat!=='all')chips.push(['cat',catName(shopF.cat)]);
+if(shopF.min||shopF.max)chips.push(['price',`${shopF.min||'0'} – ${shopF.max||'∞'}`]);if(shopF.rating)chips.push(['rating',`${shopF.rating}★+`]);
+if(shopF.stock)chips.push(['stock','In stock']);if(shopF.sale)chips.push(['sale','On sale']);
+$('#chips').innerHTML=chips.map(([k,l])=>`<span class="chip">${l}<button data-act="chip" data-k="${k}" aria-label="Remove filter">${ic('x')}</button></span>`).join('');
+g.innerHTML=L.length?L.map(pcard).join(''):`<div class="empty" style="grid-column:1/-1">${ic('search')}<h3 class="serif" style="font-size:22px;margin:0 0 8px">No products found</h3><p style="margin-bottom:18px">Try adjusting your filters or search term.</p><button class="btn sage" data-act="f-clear">Clear All Filters</button></div>`;
+reveal(g)}
+
+/* ---- categories ---- */
+function vCats(){return`<div class="wrap shop-head"><div class="crumbs"><a href="#/">Home</a> / <b>Categories</b></div><h1 class="serif" style="font-size:clamp(30px,4vw,44px)">Shop by Category</h1><p style="color:var(--ink2)">Eleven curated worlds of décor — find the one your space has been waiting for.</p></div>
+<div class="wrap" style="padding-bottom:90px"><div class="cat-grid" style="grid-template-columns:repeat(3,1fr)">${CATS.map((c,i)=>`<a class="cat-card rv" style="--d:${i*.05}s" href="#/shop?cat=${c.slug}"><div class="cc-img"><img src="${c.img}" alt="${c.name}" loading="lazy"></div><div class="cc-body"><div><h3>${c.name}</h3><small>${products.filter(p=>p.cat===c.slug).length} products</small></div><span class="cc-go">${ic('arrowR')}</span></div></a>`).join('')}</div></div>`}
+
+/* ---- product ---- */
+let pTab='desc',pQty=1,pColor=null,pImgIdx=0;
+function vProduct(id){const p=prod(id);if(!p)return`<div class="wrap empty" style="padding:120px 20px">${ic('alert')}<h2 class="serif">Product not found</h2><p style="margin:10px 0 20px">It may have been removed.</p><a class="btn sage" href="#/shop">Back to Shop</a></div>`;
+pQty=1;pColor=pColor&&p.colors.includes(pColor)?pColor:p.colors[0];pImgIdx=0;
+const gal=[p.img, (CATS.find(c=>c.slug===p.cat)||{}).img||IMG.hero, IMG.hero].filter((v,i,a)=>a.indexOf(v)===i);
+const rel=products.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(products.filter(x=>x.cat!==p.cat&&x.id!==p.id)).slice(0,4);
+const revs=reviews[p.id]||[];const off=p.old?Math.round((1-p.price/p.old)*100):0;
+return`<div class="wrap" style="padding-top:26px"><div class="crumbs"><a href="#/">Home</a> / <a href="#/shop">Shop</a> / <a href="#/shop?cat=${p.cat}">${catName(p.cat)}</a> / <b>${esc(p.name)}</b></div>
+<div class="p-page"><div>
+<div class="gal-main" id="galMain" data-act="lightbox" data-img="${gal[0]}"><img id="galImg" src="${gal[0]}" alt="${esc(p.name)}"></div>
+<div class="gal-th">${gal.map((g,i)=>`<button class="${i===0?'on':''}" data-act="thumb" data-img="${g}" aria-label="View image ${i+1}"><img src="${g}" alt=""></button>`).join('')}</div>
+</div>
+<div class="p-info"><span class="pc-cat">${catName(p.cat)}</span><h1>${esc(p.name)}</h1>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${stars(p.rating)}<small style="color:var(--ink2)">${p.rc} reviews · ${p.sold}+ sold</small></div>
+<div class="p-price"><span class="price">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span><span class="save-tag">Save ${off}%</span>`:''}</div>
+<p style="color:var(--ink2)">${p.desc}</p>
+<div class="field" style="margin-top:18px"><label>Available Colors</label><div class="swatches">${p.colors.map(c=>`<button class="sw ${c===pColor?'on':''}" data-act="swatch" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+<div class="p-buy"><span class="qty" style="height:52px"><button data-act="p-dec" aria-label="Decrease quantity">${ic('minus')}</button><b id="pQty" style="min-width:44px">${pQty}</b><button data-act="p-inc" aria-label="Increase quantity">${ic('plus')}</button></span>
+<button class="btn lg sage" data-act="add" data-id="${p.id}" data-useqty="1" ${p.stock<=0?'disabled':''}>${ic('bag')} Add to Cart</button>
+<button class="btn lg" data-act="buy" data-id="${p.id}" ${p.stock<=0?'disabled':''}>Buy Now</button></div>
+<p style="font-size:13px;color:${p.stock>0?'var(--saged)':'var(--err)'};font-weight:600">${p.stock>0?`✓ In stock — ${p.stock} available`:'Out of stock'}</p>
+<div style="margin-top:8px"><button class="mini-btn" data-act="wish" data-id="${p.id}" data-wish="${p.id}" >${ic('heart')} ${wish.includes(p.id)?'Remove from Wishlist':'Add to Wishlist'}</button>
+<button class="mini-btn" data-act="share">${ic('upload')} Share</button></div>
+<div class="p-ship"><div class="ship-row">${ic('truck')}<span><b>Standard Delivery — ${fmt(settings.shipFee)}</b> · FREE over ${fmt(settings.freeOver)} · ${settings.eta}</span></div>
+<div class="ship-row">${ic('ret')}<span><b>7-Day Easy Returns</b> · Free replacement on damaged items</span></div>
+<div class="ship-row">${ic('wallet')}<span><b>Cash on Delivery</b> available nationwide</span></div></div>
+</div></div>
+<div style="max-width:900px"><div class="tabs"><button class="${pTab==='desc'?'on':''}" data-act="ptab" data-t="desc">Description</button><button class="${pTab==='spec'?'on':''}" data-act="ptab" data-t="spec">Specifications</button><button class="${pTab==='rev'?'on':''}" data-act="ptab" data-t="rev">Reviews (${revs.length})</button></div>
+<div id="ptabBody">${pTab==='desc'?`<p style="color:var(--ink2);max-width:760px">${p.desc} Each HomeAura piece is quality-checked by hand and packed with care in recyclable materials, then shipped to your door anywhere in Pakistan within ${settings.eta}.</p>`
+:pTab==='spec'?`<table class="spec-tbl">${Object.entries(p.specs||{}).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>`
+:`<div>${revs.map(r=>`<div class="rev-item"><div class="rev-head"><span class="avatar" style="background:var(--sage2)">${r.n[0]}</span><div><b>${esc(r.n)}</b><br>${stars(r.r)}</div><small style="margin-left:auto;color:var(--ink2)">${r.d}</small></div><p style="color:var(--ink2);font-size:14px">${esc(r.t)}</p></div>`).join('')||'<p style="color:var(--ink2)">No reviews yet — be the first!</p>'}
+<div class="co-card" style="margin-top:20px"><h3>Write a Review</h3>${session?`<form data-form="review" data-id="${p.id}"><div class="field"><label>Your Rating</label><div id="starPick" style="display:flex;gap:4px">${[1,2,3,4,5].map(i=>`<button type="button" data-act="star" data-v="${i}" style="color:#D8D2C6" aria-label="${i} star">${ic('star','f')}</button>`).join('')}</div><input type="hidden" name="rating" id="revRating" value="5"></div><div class="field"><label>Your Review</label><textarea class="input" name="text" rows="3" required placeholder="Share your experience…"></textarea></div><button class="btn sage">Submit Review</button></form>`:`<p style="color:var(--ink2);font-size:14px">Please <a href="#/login" style="color:var(--sage2);font-weight:700">login</a> to write a review.</p>`}</div></div>`}</div>
+</div>
+<div class="wrap sec" style="padding-top:10px"><div class="sec-head rv"><span class="eyebrow">You May Also Like</span><h2 style="font-size:30px">Related Products</h2></div><div class="pgrid">${rel.map(pcard).join('')}</div></div>`}
+
+/* ---- wishlist ---- */
+function vWish(){const items=wish.map(prod).filter(Boolean);
+return`<div class="wrap shop-head"><div class="crumbs"><a href="#/">Home</a> / <b>Wishlist</b></div><div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px"><h1 class="serif" style="font-size:clamp(30px,4vw,44px)">My Wishlist (${items.length})</h1>${items.length?`<button class="btn ghost sm" data-act="ws-clear">${ic('trash')} Clear Wishlist</button>`:''}</div></div>
+<div class="wrap" style="padding-bottom:90px">${items.length?`<div class="pgrid">${items.map(p=>{const c=pcard(p);return c.replace('pc-add','pc-add" data-wishmove="1').replace('Add to Cart',`Move to Cart`)}).join('')}</div>`:`<div class="empty">${ic('heart')}<h3 class="serif" style="font-size:22px;margin:0 0 8px">Your wishlist is empty</h3><p style="margin-bottom:18px">Tap the heart on any product to save it here.</p><a class="btn sage" href="#/shop">Discover Products</a></div>`}</div>`}
+
+/* ---- checkout ---- */
+let payMethod='Cash on Delivery';
+function vCheckout(){if(!cart.length)return`<div class="wrap empty" style="padding:120px 20px">${ic('bag')}<h2 class="serif">Your cart is empty</h2><p style="margin:10px 0 20px">Add some beautiful pieces before checking out.</p><a class="btn sage" href="#/shop">Go to Shop</a></div>`;
+const u=session?users.find(x=>x.email===session.email):null;
+return`<div class="wrap shop-head"><div class="crumbs"><a href="#/">Home</a> / <a href="#/cart-page">Cart</a> / <b>Checkout</b></div><h1 class="serif" style="font-size:clamp(30px,4vw,44px)">Checkout</h1></div>
+<div class="wrap co-layout"><div>
+<div class="co-card"><h3><span class="co-num">1</span> Customer Information</h3>
+<div class="field"><label>Full Name *</label><input class="input" id="coName" value="${esc(u?.name||'')}" placeholder="e.g. Ayesha Khan"></div>
+<div class="f-row"><div class="field"><label>Email *</label><input class="input" id="coEmail" type="email" value="${esc(u?.email||'')}" placeholder="you@email.com"></div>
+<div class="field"><label>Phone Number *</label><input class="input" id="coPhone" value="${esc(u?.phone||'')}" placeholder="03XX XXXXXXX"></div></div></div>
+<div class="co-card"><h3><span class="co-num">2</span> Shipping Address</h3>
+${u&&u.addresses&&u.addresses.length?`<div class="field"><label>Saved Address</label><select class="input" id="coSaved"><option value="">— Enter manually —</option>${u.addresses.map((a,i)=>`<option value="${i}">${a.label}: ${a.address}, ${a.area}, ${a.city}</option>`).join('')}</select></div>`:''}
+<div class="f-row"><div class="field"><label>Province *</label><select class="input" id="coProv">${PROVINCES.map(p=>`<option ${p==='Punjab'?'selected':''}>${p}</option>`).join('')}</select></div>
+<div class="field"><label>City *</label><select class="input" id="coCity">${CITIES.map(c=>`<option>${c}</option>`).join('')}</select></div></div>
+<div class="f-row"><div class="field"><label>Area / Neighborhood *</label><input class="input" id="coArea" placeholder="e.g. DHA Phase 5"></div>
+<div class="field"><label>Postal Code</label><input class="input" id="coPostal" placeholder="e.g. 54000"></div></div>
+<div class="field"><label>Complete Address *</label><textarea class="input" id="coAddr" rows="2" placeholder="House #, Street, Landmark…"></textarea></div></div>
+<div class="co-card"><h3><span class="co-num">3</span> Payment Method</h3>
+${[['Cash on Delivery','Pay in cash when your order arrives','wallet'],['Bank Transfer','Transfer to our bank account — details shared after order','card'],['Card Payment','Debit / credit card (demo simulation)','card'],['Online Payment','JazzCash / Easypais wallet (demo simulation)','phone']].map(([t,d,icn],i)=>`<label class="pay-opt ${i===0?'on':''}" data-act="pay" data-p="${t}"><input type="radio" name="pay" ${i===0?'checked':''} style="accent-color:var(--sage2)">${ic(icn)}<span><b>${t}</b><small>${d}</small></span></label>`).join('')}
+<div id="cardFields" style="display:none"><div class="f-row"><div class="field"><label>Card Number</label><input class="input" id="coCardNo" placeholder="4242 4242 4242 4242" maxlength="19"></div><div class="field"><label>Expiry</label><input class="input" id="coCardEx" placeholder="MM/YY" maxlength="5"></div></div><div class="field"><label>CVV</label><input class="input" id="coCardCv" placeholder="123" maxlength="3" type="password"></div></div>
+<div class="pill-note">${ic('info')} Demo checkout — payments are simulated. No real payment is processed until a secure gateway is connected.</div>
+</div></div>
+<div><div class="sum-card"><h3 class="serif" style="font-size:20px;margin-bottom:14px">Order Summary</h3><div id="coSum"></div></div></div>
+</div>`}
+function renderSummary(){const el=$('#coSum')||$('#dwFoot');if(!el||!$('#coSum'))return;const t=totals();
+$('#coSum').innerHTML=cart.map(i=>{const p=prod(i.id);return`<div class="sum-item"><img src="${p.img}" alt=""><span style="flex:1">${esc(p.name)}<br><small style="color:var(--ink2)">${i.color} · Qty ${i.qty}</small></span><b>${fmt(p.price*i.qty)}</b></div>`}).join('')+
+`<div class="coupon-row"><input id="coCoupon" placeholder="Coupon code" value="${t.cp||''}"><button class="btn ghost sm" data-act="coupon-co">Apply</button></div>
+<div class="trow"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+<div class="trow"><span>Shipping</span>${t.ship?`<span>${fmt(t.ship)}</span>`:'<span class="free">FREE</span>'}</div>
+${t.disc?`<div class="trow"><span>Coupon Discount</span><span style="color:var(--saged);font-weight:700">−${fmt(t.disc)}</span></div>`:''}
+<div class="trow total"><span>Total</span><span>${fmt(t.total)}</span></div>
+<button class="btn sage wide lg" style="margin-top:14px" id="placeBtn" data-act="place">${ic('shield')} Place Order</button>
+<p style="font-size:11.5px;color:var(--ink2);text-align:center;margin-top:10px">Estimated delivery: ${settings.eta}</p>`}
+function placeOrder(){const v=(id)=>$(id)?.value.trim();
+let ok=true;const need=[['#coName','Please enter your full name'],['#coEmail',''],['#coPhone',''],['#coArea','Please enter your area'],['#coAddr','Please enter your complete address']];
+const emailOk=x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);const phoneOk=x=>/^03\d{2}[- ]?\d{7}$/.test(x.replace(/\s/g,''));
+need.forEach(([id,msg])=>{const el=$(id);if(!el)return;let m='';
+if(!el.value.trim())m=msg||'This field is required';
+else if(id==='#coEmail'&&!emailOk(el.value))m='Please enter a valid email';
+else if(id==='#coPhone'&&!phoneOk(el.value))m='Enter a valid phone e.g. 0300 1234567';
+el.classList.toggle('err',!!m);if(m)ok=false});
+if(payMethod==='Card Payment'){const no=v('#coCardNo')||'',ex=v('#coCardEx')||'',cv=v('#coCardCv')||'';
+if(no.replace(/\s/g,'').length<16||!/^\d{2}\/\d{2}$/.test(ex)||cv.length<3){toast('Please enter valid card details (demo).','error');ok=false}}
+if(!ok){toast('Please fix the highlighted fields.','error');return}
+const btn=$('#placeBtn');btn.disabled=true;btn.innerHTML='<span class="spin"></span> Processing…';
+setTimeout(()=>{ // simulated payment / order API call
+const t=totals();
+const order={id:'o'+Date.now(),no:'HA-'+(1000+orders.length+Math.floor(Math.random()*90)),date:new Date().toISOString().slice(0,10),name:v('#coName'),email:v('#coEmail'),phone:v('#coPhone'),addr:{province:v('#coProv'),city:v('#coCity'),area:v('#coArea'),address:v('#coAddr'),postal:v('#coPostal')},items:cart.map(i=>{const p=prod(i.id);return{id:i.id,name:p.name,price:p.price,qty:i.qty,img:p.img,color:i.color}}),sub:t.sub,ship:t.ship,disc:t.disc,coupon:t.cp,total:t.total,pay:payMethod,status:'Pending'};
+orders.unshift(order);DB.set('orders',orders);
+products.forEach(p=>{const q=cart.filter(i=>i.id===p.id).reduce((s,i)=>s+i.qty,0);if(q){p.stock=Math.max(0,p.stock-q);p.sold+=q}});saveP();
+cart=[];DB.del('coupon');save();updateBadges();renderCart();
+location.hash='#/success/'+order.no;toast('Order placed successfully!')},1200)}
+
+/* ---- success ---- */
+function vSuccess(no){const o=orders.find(x=>x.no===no);if(!o)return`<div class="wrap empty">${ic('alert')}<h2 class="serif">Order not found</h2></div>`;
+setTimeout(()=>{const cols=['#7E9077','#8E82B8','#7FA3BB','#C2A26B','#BC6A4C'];for(let i=0;i<44;i++){const s=document.createElement('span');s.className='confetti';s.style.cssText=`left:${Math.random()*100}vw;width:${6+Math.random()*7}px;height:${8+Math.random()*8}px;background:${cols[i%5]};animation-duration:${2.4+Math.random()*2.4}s;animation-delay:${Math.random()*1.2}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),6500)}},300);
+return`<div class="ok-wrap"><svg class="ok-ring" viewBox="0 0 110 110"><circle cx="55" cy="55" r="50"/><path d="M35 57l14 14 27-30"/></svg>
+<h1 class="serif" style="font-size:clamp(30px,4.5vw,46px)">Order Placed Successfully!</h1>
+<p style="color:var(--ink2);margin:12px 0 30px">Thank you, ${esc(o.name)}! A confirmation has been sent to ${esc(o.email)}.</p>
+<div class="co-card" style="text-align:left;max-width:560px;margin:0 auto 26px">
+<div class="trow"><span>Order Number</span><b>${o.no}</b></div>
+<div class="trow"><span>Payment Method</span><span>${o.pay}</span></div>
+<div class="trow"><span>Estimated Delivery</span><span>${settings.eta}</span></div>
+<div class="trow"><span>Deliver To</span><span style="text-align:right;max-width:60%">${esc(o.addr.address)}, ${esc(o.addr.area)}, ${esc(o.addr.city)}</span></div>
+<div style="border-top:1px dashed var(--line);margin:12px 0"></div>
+${o.items.map(i=>`<div class="sum-item"><img src="${i.img}" alt=""><span style="flex:1">${esc(i.name)}<br><small style="color:var(--ink2)">Qty ${i.qty} · ${i.color}</small></span><b>${fmt(i.price*i.qty)}</b></div>`).join('')}
+<div class="trow" style="margin-top:8px"><span>Subtotal</span><span>${fmt(o.sub)}</span></div>
+<div class="trow"><span>Shipping</span>${o.ship?`<span>${fmt(o.ship)}</span>`:'<span class="free">FREE</span>'}</div>
+${o.disc?`<div class="trow"><span>Discount</span><span style="color:var(--saged)">−${fmt(o.disc)}</span></div>`:''}
+<div class="trow total"><span>Total Amount</span><span>${fmt(o.total)}</span></div></div>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn ghost" href="#/orders">View Order</a><a class="btn sage" href="#/shop">Continue Shopping</a></div></div>`}
+
+/* ---- auth ---- */
+function vLogin(q){const to=q.get('to')||'';
+return`<div class="wrap"><div class="auth rv in"><div class="auth-img"><img src="${IMG.bedroom}" alt="Cozy HomeAura bedroom"><div class="q">“Make Your Space Feel Like Home.”</div></div>
+<div class="auth-form"><h1>Welcome Back</h1><p>Login to your HomeAura account</p>
+<div class="pill-note" style="margin-bottom:18px">${ic('info')} Demo login — customer: <b>demo@homeaura.pk / demo123</b></div>
+<form data-form="login" novalidate><input type="hidden" name="to" value="${esc(to)}">
+<div class="field"><label>Email</label><input class="input" name="email" type="email" placeholder="you@email.com"><div class="f-err"></div></div>
+<div class="field"><label>Password</label><input class="input" name="pass" type="password" placeholder="••••••••"><div class="f-err"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:13.5px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="remember" checked style="accent-color:var(--sage2)"> Remember Me</label><a href="#/forgot" style="color:var(--sage2);font-weight:600">Forgot Password?</a></div>
+<button class="btn wide lg" type="submit">Login ${ic('arrowR')}</button></form>
+<div class="divider">OR</div>
+<button class="btn gbtn" data-act="google"><svg viewBox="0 0 24 24" width="18" height="18">${IC.google}</svg> Continue with Google</button>
+<p style="text-align:center;margin-top:20px;font-size:14px">Don't have an account? <a href="#/register" style="color:var(--sage2);font-weight:700">Create Account</a></p>
+</div></div></div>`}
+function vReg(){return`<div class="wrap"><div class="auth rv in"><div class="auth-img"><img src="${IMG.living}" alt="HomeAura styled living room"><div class="q">“Beautiful homes start with one small piece.”</div></div>
+<div class="auth-form"><h1>Create Account</h1><p>Join 10,000+ happy HomeAura customers</p>
+<form data-form="register" novalidate>
+<div class="field"><label>Full Name</label><input class="input" name="name" placeholder="e.g. Ayesha Khan"><div class="f-err"></div></div>
+<div class="field"><label>Email</label><input class="input" name="email" type="email" placeholder="you@email.com"><div class="f-err"></div></div>
+<div class="field"><label>Phone Number</label><input class="input" name="phone" placeholder="03XX XXXXXXX"><div class="f-err"></div></div>
+<div class="f-row"><div class="field"><label>Password</label><input class="input" name="pass" type="password" placeholder="Min 6 characters"><div class="f-err"></div></div>
+<div class="field"><label>Confirm Password</label><input class="input" name="pass2" type="password" placeholder="Repeat password"><div class="f-err"></div></div></div>
+<button class="btn sage wide lg" type="submit">Create Account ${ic('arrowR')}</button></form>
+<p style="text-align:center;margin-top:20px;font-size:14px">Already have an account? <a href="#/login" style="color:var(--sage2);font-weight:700">Login</a></p>
+</div></div></div>`}
+function vForgot(){return`<div class="wrap" style="max-width:520px;padding:80px 26px"><div class="co-card rv in" style="text-align:center">${ic('mail')}<h1 class="serif" style="font-size:28px;margin:14px 0 8px">Forgot Password</h1><p style="color:var(--ink2);font-size:14px;margin-bottom:24px">Enter your email and we'll send you a reset link.</p>
+<form data-form="forgot" novalidate><div class="field"><input class="input" name="email" type="email" placeholder="you@email.com"><div class="f-err"></div></div><button class="btn wide lg" type="submit">Send Reset Link</button></form>
+<div id="forgotOk" style="display:none;margin-top:18px" class="pill-note" >${ic('check')} Reset link sent! Check your inbox (demo).</div>
+<p style="margin-top:18px;font-size:14px"><a href="#/login" style="color:var(--sage2);font-weight:700">← Back to Login</a></p></div></div>`}
+
+/* ---- account ---- */
+let accTab='profile';
+function vAccount(){if(!session)return`<div class="wrap empty" style="padding:110px 20px">${ic('user')}<h2 class="serif">You're not logged in</h2><p style="margin:10px 0 20px">Login to access your account dashboard.</p><a class="btn sage" href="#/login?to=account">Login</a></div>`;
+const u=users.find(x=>x.email===session.email)||{name:session.name,email:session.email,phone:'',addresses:[],pays:[]};
+const myOrders=orders.filter(o=>o.email===session.email);
+const tabs=[['profile','user','Profile'],['orders','box','My Orders'],['wishlist','heart','Wishlist'],['addresses','pin','Saved Addresses'],['payments','card','Payment Methods'],['settings','gear','Account Settings']];
+return`<div class="wrap shop-head"><h1 class="serif" style="font-size:clamp(28px,4vw,40px)">My Account</h1></div>
+<div class="wrap acc"><aside class="acc-side"><div class="acc-user"><span class="avatar" style="background:var(--sage2)">${(u.name||'U')[0]}</span><div><b>${esc(u.name)}</b><br><small style="color:var(--ink2)">${esc(u.email)}</small></div></div>
+${tabs.map(([k,i,l])=>`<button class="${accTab===k?'on':''}" data-act="acctab" data-t="${k}">${ic(i)} ${l}</button>`).join('')}
+<button data-act="logout" style="color:var(--err)">${ic('logout')} Logout</button></aside>
+<div id="accBody">${accTab==='profile'?`<div class="co-card"><h3>Profile Information</h3><form data-form="profile" novalidate><div class="field"><label>Full Name</label><input class="input" name="name" value="${esc(u.name)}"></div><div class="f-row"><div class="field"><label>Email</label><input class="input" name="email" value="${esc(u.email)}" disabled></div><div class="field"><label>Phone</label><input class="input" name="phone" value="${esc(u.phone)}"></div></div><button class="btn sage">Save Changes</button></form></div>`
+:accTab==='orders'?ordersList(myOrders)
+:accTab==='wishlist'?`<div class="pgrid">${wish.map(prod).filter(Boolean).map(pcard).join('')||'<div class="empty">No wishlist items yet.</div>'}</div>`
+:accTab==='addresses'?`<div class="co-card"><h3>Saved Addresses</h3>${(u.addresses||[]).map((a,i)=>`<div class="ship-row" style="justify-content:space-between"><span><b>${a.label}</b> — ${esc(a.address)}, ${esc(a.area)}, ${esc(a.city)}, ${esc(a.province)} ${esc(a.postal)}</span><button class="mini-btn danger" data-act="addr-del" data-i="${i}">${ic('trash')}</button></div>`).join('')||'<p style="color:var(--ink2)">No saved addresses.</p>'}
+<form data-form="address" novalidate style="margin-top:18px"><div class="f-row"><div class="field"><label>Label</label><input class="input" name="label" placeholder="Home / Office"></div><div class="field"><label>Province</label><select class="input" name="province">${PROVINCES.map(p=>`<option>${p}</option>`).join('')}</select></div></div><div class="f-row"><div class="field"><label>City</label><select class="input" name="city">${CITIES.map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><label>Area</label><input class="input" name="area"></div></div><div class="field"><label>Complete Address</label><input class="input" name="address"></div><div class="field"><label>Postal Code</label><input class="input" name="postal"></div><button class="btn sage">Add Address</button></form></div>`
+:accTab==='payments'?`<div class="co-card"><h3>Payment Methods</h3>${(u.pays||[]).map((p,i)=>`<div class="ship-row" style="justify-content:space-between"><span>${ic('card')} <b>${p.type}</b> — ${esc(p.label)}</span><button class="mini-btn danger" data-act="pay-del" data-i="${i}">${ic('trash')}</button></div>`).join('')||'<p style="color:var(--ink2)">No saved methods.</p>'}
+<form data-form="paymethod" novalidate style="margin-top:18px"><div class="f-row"><div class="field"><label>Type</label><select class="input" name="type"><option>Bank Transfer</option><option>Card Payment</option><option>Online Payment</option></select></div><div class="field"><label>Label</label><input class="input" name="label" placeholder="e.g. Meezan Bank / Visa •• 4242"></div></div><button class="btn sage">Save Method</button></form>
+<div class="pill-note">${ic('info')} Demo only — never store real card numbers in the browser.</div></div>`
+:`<div class="co-card"><h3>Account Settings</h3><form data-form="changepass" novalidate><div class="field"><label>Current Password</label><input class="input" name="old" type="password"></div><div class="f-row"><div class="field"><label>New Password</label><input class="input" name="nw" type="password"></div><div class="field"><label>Confirm New Password</label><input class="input" name="nw2" type="password"></div></div><button class="btn">Update Password</button></form>
+<div style="border-top:1px dashed var(--line);margin:22px 0"></div>
+<button class="mini-btn danger" data-act="del-acct">${ic('trash')} Delete Account</button></div>`}</div></div>`}
+function ordersList(list){return list.length?list.map(o=>`<div class="order-card rv in"><div class="oc-head"><div><b>${o.no}</b> <small style="color:var(--ink2)">· ${o.date}</small></div><span class="status ${o.status}">${o.status}</span></div>
+<div class="oc-items">${o.items.map(i=>`<img src="${i.img}" alt="${esc(i.name)}" title="${esc(i.name)}">`).join('')}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px"><span style="font-size:13.5px;color:var(--ink2)">${o.items.reduce((s,i)=>s+i.qty,0)} items · ${o.pay}</span><div style="display:flex;gap:10px;align-items:center"><b>${fmt(o.total)}</b><button class="mini-btn" data-act="order-view" data-id="${o.id}">View Details</button></div></div></div>`).join(''):`<div class="empty">${ic('box')}<h3 class="serif" style="font-size:20px">No orders yet</h3><p style="margin:8px 0 18px">Your future favourites are waiting.</p><a class="btn sage" href="#/shop">Start Shopping</a></div>`}
+function vOrders(){if(!session)return`<div class="wrap empty" style="padding:110px 20px">${ic('user')}<h2 class="serif">Login required</h2><a class="btn sage" style="margin-top:16px" href="#/login?to=account">Login</a></div>`;
+return`<div class="wrap shop-head"><h1 class="serif" style="font-size:clamp(28px,4vw,40px)">My Orders</h1></div><div class="wrap" style="padding-bottom:90px">${ordersList(orders.filter(o=>o.email===session.email))}</div>`}
+
+/* ---- about / contact / faq / info ---- */
+function vAbout(){return`<section class="hero" style="min-height:60vh"><div class="hero-bg"><img src="${IMG.living}" alt="HomeAura story interior"></div><div class="wrap"><div class="hero-in"><span class="eyebrow rv">Our Story</span><h1 class="rv" style="--d:.1s">Beautiful homes,<br><em>made in Pakistan.</em></h1><p class="rv" style="--d:.2s">HomeAura began in 2021 with one belief — every home deserves to feel like a hug.</p></div></div></section>
+<section class="sec"><div class="wrap about-split rv"><div><span class="eyebrow">Our Story</span><h2 style="font-size:34px;margin:10px 0 16px">From a Lahore studio to 50+ cities</h2><p style="color:var(--ink2);margin-bottom:14px">What started as a small studio of hand-poured candles and thrown ceramics is now one of Pakistan's most loved décor brands. We work directly with local artisans and makers to bring you pieces with soul.</p><p style="color:var(--ink2)"><b>Our Mission</b> — make premium, soulful décor accessible to every Pakistani home.<br><b>Our Vision</b> — a home in every city that feels truly, warmly theirs.</p></div><img src="${IMG.craft||IMG.candles}" alt="Artisan arranging décor" onerror="this.src='${IMG.candles}'"></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="stat-grid">
+<div class="stat rv"><b class="num" data-n="500" data-suf="+">0</b><span>Products</span></div>
+<div class="stat rv" style="--d:.1s"><b class="num" data-n="10000" data-suf="+">0</b><span>Happy Customers</span></div>
+<div class="stat rv" style="--d:.2s"><b class="num" data-n="50" data-suf="+">0</b><span>Cities Delivered</span></div>
+<div class="stat rv" style="--d:.3s"><b class="num" data-n="4.8" data-dec="1" data-suf="/5">0</b><span>Average Rating</span></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap about-split rv"><img src="${IMG.storage}" alt="Quality promise shelving"><div><span class="eyebrow">Why HomeAura</span><h2 style="font-size:34px;margin:10px 0 16px">Our Quality Promise</h2><p style="color:var(--ink2);margin-bottom:18px">Every single piece is inspected by hand before dispatch, packed in protective recyclable material, and backed by our 7-day easy return promise. If it isn't beautiful and built to last, we don't sell it.</p><div class="ship-row">${ic('shield')}<span><b>Hand-checked quality</b> on 100% of orders</span></div><div class="ship-row">${ic('leaf')}<span><b>Sustainable packaging</b> & local artisan partnerships</span></div></div></div></section>`}
+function vContact(){return`<div class="wrap shop-head"><div class="crumbs"><a href="#/">Home</a> / <b>Contact</b></div><h1 class="serif" style="font-size:clamp(30px,4vw,44px)">We'd Love to Hear From You</h1></div>
+<div class="wrap con-grid" style="padding-bottom:90px"><div>
+<div class="con-card rv"><span class="b-ic">${ic('mail')}</span><div><b>Email</b><br><small style="color:var(--ink2)">hello@homeaura.pk</small></div></div>
+<div class="con-card rv"><span class="b-ic">${ic('phone')}</span><div><b>Phone / WhatsApp</b><br><small style="color:var(--ink2)">+92 300 1234567</small></div></div>
+<div class="con-card rv"><span class="b-ic">${ic('clock')}</span><div><b>Business Hours</b><br><small style="color:var(--ink2)">Mon – Sat, 9am – 6pm PKT</small></div></div>
+<div class="con-card rv"><span class="b-ic">${ic('pin')}</span><div><b>Studio Location</b><br><small style="color:var(--ink2)">Main Boulevard, Gulberg III, Lahore</small></div></div>
+<div class="map rv"><span class="pin">${ic('pin')}</span><small>HomeAura Studio — Lahore (map preview)</small></div></div>
+<div class="co-card rv"><h3>Send us a Message</h3>
+<form data-form="contact" novalidate><div class="f-row"><div class="field"><label>Name</label><input class="input" name="name"><div class="f-err"></div></div><div class="field"><label>Email</label><input class="input" name="email" type="email"><div class="f-err"></div></div></div>
+<div class="f-row"><div class="field"><label>Phone</label><input class="input" name="phone"></div><div class="field"><label>Subject</label><input class="input" name="subject"><div class="f-err"></div></div></div>
+<div class="field"><label>Message</label><textarea class="input" name="msg" rows="5"><div class="f-err"></div></textarea><div class="f-err"></div></div>
+<button class="btn sage lg" type="submit">Send Message ${ic('arrowR')}</button></form></div></div>`}
+function vFaq(){return`<div class="wrap" style="max-width:820px;padding:50px 26px 90px"><div class="sec-head center rv"><span class="eyebrow">Help Center</span><h2>Frequently Asked Questions</h2></div>
+${FAQS.map((f,i)=>`<div class="faq-item rv" style="--d:${i*.05}s"><button class="faq-q" data-act="faq">${f.q}${ic('chevD')}</button><div class="faq-a"><p>${f.a}</p></div></div>`).join('')}
+<div class="co-card rv" style="text-align:center;margin-top:26px"><p style="margin-bottom:14px">Still have a question?</p><a class="btn sage" href="#/contact">Contact Support</a></div></div>`}
+const INFO={shipping:{t:'Shipping Information',b:`<p>We deliver across Pakistan in <b>${settings.eta}</b> via trusted courier partners.</p><ul style="margin:14px 0 0 20px;color:var(--ink2)"><li>Standard Delivery — <b>${fmt(settings.shipFee)}</b></li><li>FREE delivery on orders above <b>${fmt(settings.freeOver)}</b></li><li>Cash on Delivery available nationwide</li><li>Tracking shared via SMS & email after dispatch</li></ul>`},returns:{t:'Returns & Refunds',b:`<p>Not in love with your piece? We offer <b>7-day easy returns</b>.</p><ul style="margin:14px 0 0 20px;color:var(--ink2)"><li>Damaged or defective items are replaced free of charge</li><li>Refunds are processed within 5–7 working days</li><li>Items must be unused and in original packaging</li></ul>`},privacy:{t:'Privacy Policy',b:`<p>HomeAura respects your privacy. This demo stores data only in your browser (localStorage). In production, customer data is stored securely on encrypted servers and never sold to third parties.</p>`},terms:{t:'Terms & Conditions',b:`<p>By using HomeAura you agree to our store policies: prices are displayed in PKR and may change without notice; orders are subject to stock availability; and our return window is 7 days from delivery.</p>`}};
+function vInfo(k){const c=INFO[k]||INFO.shipping;return`<div class="wrap" style="max-width:760px;padding:60px 26px 90px"><div class="co-card rv in"><h1 class="serif" style="font-size:30px;margin-bottom:14px">${c.t}</h1>${c.b}</div></div>`}
+
+/* ================= ADMIN ================= */
+let admTab='dash';
+function vAdmin(sub){if(!session?.admin){return`<div class="wrap" style="max-width:460px;padding:90px 26px"><div class="co-card rv in" style="text-align:center"><span class="logo" style="justify-content:center;margin-bottom:10px">Home<span>Aura</span></span><h1 class="serif" style="font-size:26px">Admin Dashboard</h1><p style="color:var(--ink2);font-size:13.5px;margin:6px 0 20px">Demo credentials — <b>admin@homeaura.pk / admin123</b></p>
+<form data-form="admin-login" novalidate><div class="field"><input class="input" name="email" type="email" placeholder="Admin email"></div><div class="field"><input class="input" name="pass" type="password" placeholder="Password"></div><button class="btn wide">Login to Admin</button></form><p style="margin-top:16px;font-size:13.5px"><a href="#/" style="color:var(--sage2);font-weight:600">← Back to store</a></p></div></div>`}
+admTab=sub==='admin'?'dash':(sub||admTab||'dash');
+const rev=orders.reduce((s,o)=>s+o.total,0);
+const nav=[['dash','chart','Dashboard'],['products','box','Products'],['orders','bag','Orders'],['customers','users','Customers'],['coupons','tag','Coupons'],['reviews','star','Reviews'],['messages','msg','Messages'],['settings','gear','Settings']];
+return`<div class="adm"><aside class="adm-side"><span class="logo">Home<span style="color:var(--sage2)">Aura</span> <small style="color:var(--gold);font-size:10px;letter-spacing:.2em">ADMIN</small></span>
+${nav.map(([k,i,l])=>`<button class="${admTab===k?'on':''}" data-act="admtab" data-t="${k}">${ic(i)} ${l}</button>`).join('')}
+<button data-act="adm-store">${ic('home')} View Store</button><button data-act="logout" style="color:#E39A87">${ic('logout')} Logout</button></aside>
+<main class="adm-main">${admTab==='dash'?aDash(rev):admTab==='products'?aProducts():admTab==='orders'?aOrders():admTab==='customers'?aCustomers():admTab==='coupons'?aCoupons():admTab==='reviews'?aReviews():admTab==='messages'?aMessages():aSettings()}</main></div>`}
+function aDash(rev){const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setMonth(d.getMonth()-i);const k=d.toISOString().slice(0,7);months.push({k,l:d.toLocaleString('en',{month:'short'}),v:orders.filter(o=>o.date.startsWith(k)).reduce((s,o)=>s+o.total,0)})}
+const max=Math.max(...months.map(m=>m.v),1);
+const bars=months.map((m,i)=>{const h=Math.round((m.v/max)*150);return`<g><rect x="${28+i*88}" y="${180-h}" width="46" height="${h||4}" rx="9" fill="url(#gr)"><title>${m.l}: ${fmt(m.v)}</title></rect><text x="${51+i*88}" y="200" text-anchor="middle" font-size="11" fill="#6B6875">${m.l}</text><text x="${51+i*88}" y="${172-h}" text-anchor="middle" font-size="10" fill="#5A6C53" font-weight="700">${m.v?Math.round(m.v/1000)+'k':''}</text></g>`}).join('');
+return`<div class="adm-top"><h1>Dashboard</h1><span style="color:var(--ink2);font-size:13px">Thursday, August 13, 2026</span></div>
+<div class="stat-cards">
+<div class="scard rv in"><span class="ic" style="background:var(--sage);color:var(--saged)">${ic('box')}</span><b>${products.length}</b><span>Total Products</span></div>
+<div class="scard rv in"><span class="ic" style="background:var(--blue);color:#4E7591">${ic('bag')}</span><b>${orders.length}</b><span>Total Orders</span></div>
+<div class="scard rv in"><span class="ic" style="background:var(--lav);color:var(--lav2)">${ic('users')}</span><b>${new Set([...users.map(u=>u.email),...orders.map(o=>o.email)]).size}</b><span>Total Customers</span></div>
+<div class="scard rv in"><span class="ic" style="background:var(--cream2);color:var(--clay)">${ic('chart')}</span><b>${fmt(rev)}</b><span>Total Revenue</span></div></div>
+<div class="adm-grid2"><div class="chart-card rv in"><h3 class="serif" style="font-size:18px;margin-bottom:14px">Revenue — Last 6 Months (PKR)</h3>
+<svg viewBox="0 0 560 210" width="100%"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E9077"/><stop offset="1" stop-color="#DFE7DA"/></linearGradient></defs>${bars}</svg></div>
+<div class="chart-card rv in"><h3 class="serif" style="font-size:18px;margin-bottom:14px">Top Products</h3>${[...products].sort((a,b)=>b.sold-a.sold).slice(0,5).map(p=>`<div class="sum-item"><img src="${p.img}" alt=""><span style="flex:1">${esc(p.name)}<br><small style="color:var(--ink2)">${p.sold} sold</small></span><b>${fmt(p.price)}</b></div>`).join('')}</div></div>
+<div class="chart-card rv in" style="margin-top:18px"><h3 class="serif" style="font-size:18px;margin-bottom:14px">Recent Orders</h3><div class="tbl-wrap"><table class="tbl"><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>${orders.slice(0,5).map(o=>`<tr><td><b>${o.no}</b></td><td>${esc(o.name)}</td><td>${o.date}</td><td>${fmt(o.total)}</td><td><span class="status ${o.status}">${o.status}</span></td></tr>`).join('')}</table></div></div>`}
+function aProducts(){return`<div class="adm-top"><h1>Products (${products.length})</h1><button class="btn sage" data-act="prod-new">${ic('plus')} Add Product</button></div>
+<div class="tbl-wrap"><table class="tbl"><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Rating</th><th>Actions</th></tr>
+${products.map(p=>`<tr><td><img src="${p.img}" alt=""></td><td><b>${esc(p.name)}</b>${p.isNew?' <span class="badge new">New</span>':''}${p.best?' <span class="badge sale" style="background:var(--gold)">Best</span>':''}</td><td>${catName(p.cat)}</td><td>${fmt(p.price)}${p.old?`<br><small style="color:var(--ink2);text-decoration:line-through">${fmt(p.old)}</small>`:''}</td><td>${p.stock}</td><td>${p.rating} ★</td><td style="white-space:nowrap"><button class="mini-btn" data-act="prod-edit" data-id="${p.id}">${ic('edit')} Edit</button> <button class="mini-btn danger" data-act="prod-del" data-id="${p.id}">${ic('trash')}</button></td></tr>`).join('')}</table></div>`}
+function aOrders(){return`<div class="adm-top"><h1>Orders (${orders.length})</h1></div><div class="tbl-wrap"><table class="tbl"><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Products</th><th>Total</th><th>Payment</th><th>Status</th></tr>
+${orders.map(o=>`<tr><td><b>${o.no}</b></td><td>${esc(o.name)}<br><small style="color:var(--ink2)">${esc(o.phone)}</small></td><td>${o.date}</td><td>${o.items.map(i=>`<img src="${i.img}" title="${esc(i.name)} ×${i.qty}" style="display:inline-block;margin-right:4px" alt="">`).join('')}</td><td><b>${fmt(o.total)}</b></td><td><small>${o.pay}</small></td><td><select class="mini-sel" data-act="order-status" data-id="${o.id}">${['Pending','Confirmed','Shipped','Delivered','Cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`}
+function aCustomers(){const cust=[...new Map([...users.map(u=>[u.email,u]),...orders.map(o=>[o.email,{name:o.name,email:o.email,phone:o.phone,created:o.date}])]).values()];
+return`<div class="adm-top"><h1>Customers (${cust.length})</h1></div><div class="tbl-wrap"><table class="tbl"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Total Spent</th></tr>
+${cust.map(c=>{const co=orders.filter(o=>o.email===c.email);return`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.email)}</td><td>${esc(c.phone||'—')}</td><td>${co.length}</td><td>${fmt(co.reduce((s,o)=>s+o.total,0))}</td></tr>`}).join('')}</table></div>`}
+function aCoupons(){return`<div class="adm-top"><h1>Coupons</h1></div>
+<div class="co-card" style="max-width:560px"><h3>Add Coupon</h3><form data-form="admin-coupon" novalidate><div class="f-row"><div class="field"><label>Code</label><input class="input" name="code" placeholder="e.g. EID20" style="text-transform:uppercase"></div><div class="field"><label>Type</label><select class="input" name="type"><option value="percent">Percent %</option><option value="fixed">Fixed PKR</option></select></div></div><div class="field"><label>Value</label><input class="input" name="value" type="number" min="1"></div><button class="btn sage">Add Coupon</button></form></div>
+<div class="tbl-wrap" style="margin-top:18px"><table class="tbl"><tr><th>Code</th><th>Discount</th><th>Status</th><th>Actions</th></tr>
+${coupons.map(c=>`<tr><td><b>${c.code}</b></td><td>${c.type==='percent'?c.value+'%':fmt(c.value)}</td><td><button class="mini-btn" data-act="coup-toggle" data-c="${c.code}" style="${c.active?'':'opacity:.5'}">${c.active?'Active':'Disabled'}</button></td><td><button class="mini-btn danger" data-act="coup-del" data-c="${c.code}">${ic('trash')}</button></td></tr>`).join('')}</table></div>`}
+function aReviews(){const rows=Object.entries(reviews).flatMap(([pid,rs])=>rs.map((r,i)=>({pid,r,i})));
+return`<div class="adm-top"><h1>Reviews (${rows.length})</h1></div><div class="tbl-wrap"><table class="tbl"><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Review</th><th></th></tr>
+${rows.map(({pid,r,i})=>`<tr><td><b>${esc(prod(pid)?.name||pid)}</b></td><td>${esc(r.n)}</td><td>${r.r} ★</td><td style="max-width:300px">${esc(r.t)}</td><td><button class="mini-btn danger" data-act="rev-del" data-p="${pid}" data-i="${i}">${ic('trash')}</button></td></tr>`).join('')||'<tr><td colspan="5">No reviews.</td></tr>'}</table></div>`}
+function aMessages(){return`<div class="adm-top"><h1>Messages (${messages.length})</h1></div>${messages.map((m,i)=>`<div class="co-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(m.name)} <small style="color:var(--ink2)">· ${esc(m.email)} · ${esc(m.phone||'')}</small></b><span style="display:flex;gap:8px;align-items:center"><small style="color:var(--ink2)">${m.date}</small><button class="mini-btn danger" data-act="msg-del" data-i="${i}">${ic('trash')}</button></span></div><p style="margin:8px 0 4px"><b>${esc(m.subject)}</b></p><p style="color:var(--ink2);font-size:14px">${esc(m.msg)}</p></div>`).join('')||'<div class="empty">No messages yet.</div>'}`}
+function aSettings(){return`<div class="adm-top"><h1>Store Settings</h1></div><div class="co-card" style="max-width:560px"><form data-form="admin-settings" novalidate>
+<div class="f-row"><div class="field"><label>Shipping Fee (PKR)</label><input class="input" name="shipFee" type="number" value="${settings.shipFee}"></div><div class="field"><label>Free Delivery Over (PKR)</label><input class="input" name="freeOver" type="number" value="${settings.freeOver}"></div></div>
+<div class="field"><label>Estimated Delivery</label><input class="input" name="eta" value="${esc(settings.eta)}"></div>
+<button class="btn sage">Save Settings</button></form>
+<div style="border-top:1px dashed var(--line);margin:22px 0"></div>
+<button class="mini-btn danger" data-act="reset-demo">${ic('ret')} Reset All Demo Data</button></div>
+<div class="co-card" style="max-width:560px"><h3>Categories</h3>${CATS.map(c=>`<div class="ship-row" style="justify-content:space-between"><span><img src="${c.img}" style="width:40px;height:40px;border-radius:10px;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:10px" alt=""><b>${c.name}</b></span><small style="color:var(--ink2)">${products.filter(p=>p.cat===c.slug).length} products</small></div>`).join('')}</div>`}
+
+/* ---------- modals ---------- */
+function openQV(id){const p=prod(id);if(!p)return;
+$('#qvBody').innerHTML=`<button class="icon-btn m-close" data-act="close-all" aria-label="Close">${ic('x')}</button>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0" class="qv-grid"><div style="aspect-ratio:1;overflow:hidden;border-radius:24px 0 0 24px"><img src="${p.img}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="padding:32px"><span class="pc-cat">${catName(p.cat)}</span><h2 class="serif" style="font-size:24px;margin:6px 0">${esc(p.name)}</h2>${stars(p.rating)}<small style="color:var(--ink2)"> (${p.rc})</small>
+<div class="pc-price" style="margin:14px 0"><span class="price" style="font-size:22px">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span>`:''}</div>
+<p style="color:var(--ink2);font-size:13.5px;margin-bottom:16px">${esc(p.desc.slice(0,120))}…</p>
+<div class="swatches" style="margin-bottom:16px">${p.colors.map((c,i)=>`<button class="sw ${i===0?'on':''}" data-act="qv-sw" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+<div style="display:flex;gap:10px"><button class="btn sage" data-act="add" data-id="${p.id}">${ic('bag')} Add to Cart</button><a class="btn ghost" href="#/product/${p.id}" data-act="close-all">Full Details</a></div></div></div>
+<style>@media(max-width:700px){.qv-grid{grid-template-columns:1fr!important}.qv-grid>div:first-child{border-radius:24px 24px 0 0!important}}</style>`;
+$('#qv').classList.add('open');document.body.classList.add('modal-open')}
+function openGM(html,wide){$('#gmBody').innerHTML=`<button class="icon-btn m-close" data-act="close-all" aria-label="Close">${ic('x')}</button>`+html;$('#gmBody').style.maxWidth=wide||'640px';$('#gm').classList.add('open');document.body.classList.add('modal-open')}
+let confirmCb=null;
+function confirmBox(t,m,cb){confirmCb=cb;openGM(`<div style="padding:36px;text-align:center"><span class="t-ic" style="width:56px;height:56px;background:#F3DED7;color:var(--err);border-radius:18px;display:grid;place-items:center;margin:0 auto 16px">${ic('alert')}</span><h3 class="serif" style="font-size:22px">${t}</h3><p style="color:var(--ink2);margin:10px 0 22px">${m}</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn ghost" data-act="close-all">Cancel</button><button class="btn" style="background:var(--err)" data-act="confirm-yes">Yes, Continue</button></div></div>`,'480px')}
+function prodForm(p){const e=p||{name:'',cat:'living',price:'',old:'',stock:10,rating:4.5,desc:'',img:IMG.vase,colors:['Default']};
+openGM(`<div style="padding:32px"><h3 class="serif" style="font-size:22px;margin-bottom:18px">${p?'Edit':'Add'} Product</h3>
+<form data-form="admin-product" novalidate><input type="hidden" name="pid" value="${p?.id||''}">
+<div class="field"><label>Product Name</label><input class="input" name="name" value="${esc(e.name)}" required></div>
+<div class="f-row"><div class="field"><label>Category</label><select class="input" name="cat">${CATS.map(c=>`<option value="${c.slug}" ${c.slug===e.cat?'selected':''}>${c.name}</option>`).join('')}</select></div>
+<div class="field"><label>Stock</label><input class="input" name="stock" type="number" value="${e.stock}"></div></div>
+<div class="f-row"><div class="field"><label>Price (PKR)</label><input class="input" name="price" type="number" value="${e.price}" required></div>
+<div class="field"><label>Old Price / Discount (PKR, optional)</label><input class="input" name="old" type="number" value="${e.old||''}"></div></div>
+<div class="f-row"><div class="field"><label>Rating</label><input class="input" name="rating" type="number" step="0.1" min="1" max="5" value="${e.rating}"></div>
+<div class="field"><label>Colors (comma separated)</label><input class="input" name="colors" value="${esc((e.colors||['Default']).join(', '))}"></div></div>
+<div class="field"><label>Image</label><select class="input" name="imgsel" id="imgSel">${Object.entries(IMG).map(([k,v])=>`<option value="${v}" ${v===e.img?'selected':''}>${k}</option>`).join('')}</select></div>
+<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><img id="imgPrev" src="${e.img}" style="width:70px;height:70px;border-radius:14px;object-fit:cover" alt=""><input class="input" name="imgurl" placeholder="…or paste custom image URL" value=""></div>
+<div class="field"><label>Description</label><textarea class="input" name="desc" rows="3">${esc(e.desc)}</textarea></div>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" data-act="close-all">Cancel</button><button class="btn sage">${ic('check')} Save Product</button></div></form></div>`,`620px`)}
+
+/* ---------- router ---------- */
+function closeAll(){document.body.classList.remove('drawer-open','modal-open','menu-open','filters-open');$('#qv').classList.remove('open');$('#gm').classList.remove('open');$('#searchOv').classList.remove('open')}
+const TITLES={'':'Home',shop:'Shop',categories:'Categories',product:'Product',wishlist:'Wishlist',checkout:'Checkout',success:'Order Confirmed',login:'Login',register:'Create Account',forgot:'Forgot Password',account:'My Account',orders:'My Orders',about:'About',contact:'Contact',faq:'FAQ',page:'Info',admin:'Admin'};
+function render(){const raw=location.hash.slice(1)||'/';const [p,qs]=raw.split('?');const q=new URLSearchParams(qs||'');const seg=p.split('/').filter(Boolean);const key=seg[0]||'';
+document.body.classList.toggle('admin',key==='admin');closeAll();
+const app=$('#app');let html='';
+if(key==='')html=vHome();else if(key==='shop')html=vShop(q);else if(key==='categories')html=vCats();else if(key==='product')html=vProduct(seg[1]);
+else if(key==='wishlist')html=vWish();else if(key==='checkout')html=vCheckout();else if(key==='success')html=vSuccess(seg[1]);
+else if(key==='login')html=vLogin(q);else if(key==='register')html=vReg();else if(key==='forgot')html=vForgot();
+else if(key==='account')html=vAccount();else if(key==='orders')html=vOrders();else if(key==='about')html=vAbout();
+else if(key==='contact')html=vContact();else if(key==='faq')html=vFaq();else if(key==='page')html=vInfo(seg[1]);
+else if(key==='admin')html=vAdmin(seg[1]);else html=`<div class="wrap empty" style="padding:120px 20px">${ic('alert')}<h2 class="serif">404 — Page not found</h2><a class="btn sage" style="margin-top:16px" href="#/">Go Home</a></div>`;
+app.innerHTML=html;app.classList.remove('page-in');void app.offsetWidth;app.classList.add('page-in');
+window.scrollTo({top:0});reveal(app);animNums(app);
+document.title=`${TITLES[key]||'HomeAura'} — HomeAura | Make Your Space Feel Like Home`;
+$$('#navLinks a').forEach(a=>{a.classList.toggle('on',a.dataset.nav===key||(key===''&&a.dataset.nav==='home'))});
+if(key==='shop')applyShop();if(key==='checkout')renderSummary();
+if(key==='product'){bindZoom()}
+if(window.matchMedia('(max-width:880px)').matches&&key==='shop'){const b=$('#fOpenBtn');if(b)b.style.display='inline-flex'}}
+function bindZoom(){const m=$('#galMain');if(!m)return;
+m.addEventListener('mousemove',e=>{const r=m.getBoundingClientRect();m.style.transformOrigin=`${((e.clientX-r.left)/r.width)*100}% ${((e.clientY-r.top)/r.height)*100}%`});
+m.addEventListener('mouseenter',()=>m.classList.add('zoomed'));m.addEventListener('mouseleave',()=>m.classList.remove('zoomed'))}
+window.addEventListener('hashchange',render);
+
+/* ---------- global events ---------- */
+document.addEventListener('click',e=>{
+const t=e.target.closest('[data-act]');
+if(e.target.closest('#mmenu nav a')||e.target.closest('#mmenu .mm-head a'))document.body.classList.remove('menu-open');
+if(!t)return;const act=t.dataset.act,id=t.dataset.id;
+switch(act){
+case 'menu':document.body.classList.add('menu-open');break;
+case 'menu-close':document.body.classList.remove('menu-open');break;
+case 'search':$('#searchOv').classList.add('open');document.body.classList.add('modal-open');setTimeout(()=>$('#searchInput').focus(),120);break;
+case 'cart':openDrawer();break;
+case 'close-all':closeAll();break;
+case 'top':window.scrollTo({top:0,behavior:'smooth'});break;
+case 'open':location.hash='#/product/'+id;break;
+case 'add':{const q=t.dataset.useqty?pQty:1;cartAdd(id,q,pColor);break}
+case 'buy':cartAdd(id,1,pColor);location.hash='#/checkout';break;
+case 'wish':wishToggle(id);break;
+case 'qv':openQV(id);break;
+case 'qv-sw':t.parentElement.querySelectorAll('.sw').forEach(b=>b.classList.remove('on'));t.classList.add('on');break;
+case 'swatch':pColor=t.dataset.c;t.parentElement.querySelectorAll('.sw').forEach(b=>b.classList.remove('on'));t.classList.add('on');break;
+case 'p-inc':{const p=prod(id||location.hash.split('/')[2]);pQty=Math.min(pQty+1,p?.stock||99);$('#pQty').textContent=pQty;break}
+case 'p-dec':pQty=Math.max(1,pQty-1);$('#pQty').textContent=pQty;break;
+case 'c-inc':cartSet(id,t.dataset.color,1);break;
+case 'c-dec':cartSet(id,t.dataset.color,-1);break;
+case 'c-rm':cart=cart.filter(i=>!(i.id===id&&i.color===t.dataset.color));save();updateBadges();renderCart();toast('Product removed from cart.','info');break;
+case 'c-clear':cart=[];save();updateBadges();renderCart();toast('Cart cleared.','info');break;
+case 'coupon-apply':applyCoupon($('#dwCoupon').value);break;
+case 'coupon-co':applyCoupon($('#coCoupon').value,'co');break;
+case 'goto-checkout':closeAll();location.hash='#/checkout';break;
+case 'ws-clear':wish=[];DB.set('wish',wish);updateBadges();render();toast('Wishlist cleared.','info');break;
+case 'view':shopF.view=t.dataset.v;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));t.classList.add('on');applyShop();break;
+case 'f-open':document.body.classList.add('filters-open');break;
+case 'f-clear':shopF={q:'',cat:'all',min:'',max:'',rating:0,stock:false,sale:false,sort:shopF.sort,view:shopF.view};render();applyShop();break;
+case 'f-price':shopF.min=t.dataset.min;shopF.max=t.dataset.max;$('#fMin').value=shopF.min;$('#fMax').value=shopF.max;applyShop();break;
+case 'chip':{const k=t.dataset.k;if(k==='q')shopF.q='';if(k==='cat')shopF.cat='all';if(k==='price'){shopF.min='';shopF.max=''}if(k==='rating')shopF.rating=0;if(k==='stock')shopF.stock=false;if(k==='sale')shopF.sale=false;applyShop();break}
+case 'thumb':t.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));t.classList.add('on');$('#galImg').src=t.dataset.img;$('#galMain').dataset.img=t.dataset.img;break;
+case 'lightbox':openGM(`<div style="padding:12px"><img src="${t.dataset.img}" style="width:100%;border-radius:18px" alt="Product zoom"></div>`,'860px');break;
+case 'ptab':pTab=t.dataset.t;render();break;
+case 'star':{t.parentElement.querySelectorAll('button').forEach((b,i)=>{b.style.color=i<=+t.dataset.v-1?'var(--gold)':'#D8D2C6'});$('#revRating').value=t.dataset.v;break}
+case 'faq':{const it=t.closest('.faq-item');const a=it.querySelector('.faq-a');const open=it.classList.toggle('open');a.style.maxHeight=open?a.scrollHeight+'px':'0';break}
+case 'gal':openGM(`<div style="padding:12px"><img src="${t.dataset.img}" style="width:100%;border-radius:18px" alt="Inspiration"></div>`,'760px');break;
+case 'share':(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>toast('Product link copied!')).catch(()=>toast('Product link copied!'));break;
+case 'social':toast(`Opening ${t.dataset.net} — @homeaura.pk (demo)`,'info');break;
+case 'pay':payMethod=t.dataset.p;$$('.pay-opt').forEach(x=>x.classList.remove('on'));t.classList.add('on');t.querySelector('input').checked=true;const cf=$('#cardFields');if(cf)cf.style.display=payMethod==='Card Payment'?'block':'none';break;
+case 'place':placeOrder();break;
+case 'acctab':accTab=t.dataset.t;render();break;
+case 'logout':session=null;DB.set('session',null);toast('Logged out. See you soon!','info');location.hash='#/';render();break;
+case 'google':session={name:'Google User',email:'google.user@gmail.com'};DB.set('session',session);toast('Signed in with Google (demo)');location.hash='#/account';render();break;
+case 'order-view':{const o=orders.find(x=>x.id===id);openGM(`<div style="padding:32px"><h3 class="serif" style="font-size:22px;margin-bottom:6px">Order ${o.no}</h3><span class="status ${o.status}">${o.status}</span><p style="color:var(--ink2);font-size:13px;margin:10px 0">${o.date} · ${o.pay}</p>${o.items.map(i=>`<div class="sum-item"><img src="${i.img}" alt=""><span style="flex:1">${esc(i.name)} ×${i.qty}</span><b>${fmt(i.price*i.qty)}</b></div>`).join('')}<div class="trow" style="margin-top:10px"><span>Shipping</span><span>${o.ship?fmt(o.ship):'FREE'}</span></div>${o.disc?`<div class="trow"><span>Discount</span><span>−${fmt(o.disc)}</span></div>`:''}<div class="trow total"><span>Total</span><span>${fmt(o.total)}</span></div><p style="font-size:13px;color:var(--ink2);margin-top:12px">${ic('pin')} ${esc(o.addr.address)}, ${esc(o.addr.area)}, ${esc(o.addr.city)}, ${esc(o.addr.province)}</p></div>`);break}
+case 'addr-del':{const u=users.find(x=>x.email===session.email);u.addresses.splice(+t.dataset.i,1);DB.set('users',users);render();toast('Address removed.','info');break}
+case 'pay-del':{const u=users.find(x=>x.email===session.email);u.pays.splice(+t.dataset.i,1);DB.set('users',users);render();toast('Payment method removed.','info');break}
+case 'del-acct':confirmBox('Delete Account?','This will permanently remove your demo account.',()=>{users=users.filter(u=>u.email!==session.email);DB.set('users',users);session=null;DB.set('session',null);closeAll();location.hash='#/';render();toast('Account deleted.','info')});break;
+case 'confirm-yes':closeAll();if(confirmCb)confirmCb();confirmCb=null;break;
+case 'admtab':location.hash='#/admin/'+t.dataset.t;admTab=t.dataset.t;render();break;
+case 'adm-store':location.hash='#/';break;
+case 'prod-new':prodForm();break;
+case 'prod-edit':prodForm(prod(id));break;
+case 'prod-del':confirmBox('Delete Product?','This product will be removed from the store.',()=>{products=products.filter(p=>p.id!==id);saveP();render();toast('Product deleted.','info')});break;
+case 'order-status':{const o=orders.find(x=>x.id===id);o.status=t.value;DB.set('orders',orders);toast(`Order ${o.no} → ${o.status}`);break}
+case 'coup-toggle':{const c=coupons.find(x=>x.code===t.dataset.c);c.active=!c.active;DB.set('coupons',coupons);render();break}
+case 'coup-del':coupons=coupons.filter(x=>x.code!==t.dataset.c);DB.set('coupons',coupons);render();toast('Coupon deleted.','info');break;
+case 'rev-del':reviews[t.dataset.p].splice(+t.dataset.i,1);if(!reviews[t.dataset.p].length)delete reviews[t.dataset.p];DB.set('reviews',reviews);render();toast('Review deleted.','info');break;
+case 'msg-del':messages.splice(+t.dataset.i,1);DB.set('messages',messages);render();toast('Message deleted.','info');break;
+case 'reset-demo':confirmBox('Reset Demo Data?','All products, orders, users and settings return to defaults.',()=>{['products','orders','users','coupons','reviews','cart','wish','session','settings','messages','coupon','news'].forEach(k=>DB.del(k));location.reload()});break;
+}});
+document.addEventListener('change',e=>{
+const el=e.target;
+if(el.name==='fcat'){shopF.cat=el.value;applyShop()}
+else if(el.name==='frate'){shopF.rating=+el.value;applyShop()}
+else if(el.id==='fStock'){shopF.stock=el.checked;applyShop()}
+else if(el.id==='fSale'){shopF.sale=el.checked;applyShop()}
+else if(el.id==='fSort'){shopF.sort=el.value;applyShop()}
+else if(el.id==='fMin'){shopF.min=el.value;applyShop()}
+else if(el.id==='fMax'){shopF.max=el.value;applyShop()}
+else if(el.id==='imgSel'){$('#imgPrev').src=el.value}
+else if(el.id==='coSaved'&&el.value!==''){const u=users.find(x=>x.email===session.email);const a=u.addresses[+el.value];$('#coProv').value=a.province;$('#coCity').value=a.city;$('#coArea').value=a.area;$('#coAddr').value=a.address;$('#coPostal').value=a.postal}
+else if(el.dataset.act==='order-status'){const o=orders.find(x=>x.id===el.dataset.id);o.status=el.value;DB.set('orders',orders);toast(`Order ${o.no} → ${el.value}`)}});
+document.addEventListener('input',e=>{const el=e.target;
+if(el.id==='searchInput')doSearch(el.value);
+else if(el.id==='fSearch'){shopF.q=el.value;applyShop()}
+else if(el.id==='coCardNo')el.value=el.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+/* ---------- forms ---------- */
+const emailOk=x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+function fErr(input,msg){const f=input.closest('.field');const e=f?.querySelector('.f-err');input.classList.toggle('err',!!msg);if(e){e.textContent=msg||'';e.classList.toggle('show',!!msg)}return!msg}
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;const kind=f.dataset.form;const D=n=>f.elements[n]?.value.trim();
+if(kind==='newsletter'){const em=D('email');if(!emailOk(em)){toast('Please enter a valid email.','error');return}if(!news.includes(em)){news.push(em);DB.set('news',news)}f.innerHTML='<p style="font-weight:700;color:var(--saged)">✓ Subscribed! Welcome to the HomeAura family.</p>';toast('Subscribed successfully!') }
+else if(kind==='login'){let ok=true;ok=fErr(f.elements.email,!emailOk(D('email'))?'Enter a valid email':'')&&ok;ok=fErr(f.elements.pass,D('pass').length<6?'Password must be at least 6 characters':'')&&ok;if(!ok)return;
+const em=D('email').toLowerCase();
+if(em===ADMIN.email&&hash(D('pass'))===ADMIN.pass){session={name:'Store Admin',email:em,admin:true};DB.set('session',session);toast('Login successful — welcome Admin!');location.hash='#/admin';render();return}
+const u=users.find(x=>x.email===em&&x.pass===hash(D('pass')));
+if(!u){toast('Invalid email or password.','error');return}
+session={name:u.name,email:u.email};DB.set('session',session);toast('Login successful!');
+location.hash='#/'+(D('to')||'account');render()}
+else if(kind==='register'){let ok=true;
+ok=fErr(f.elements.name,D('name').length<3?'Enter your full name':'')&&ok;
+ok=fErr(f.elements.email,!emailOk(D('email'))?'Enter a valid email':'')&&ok;
+ok=fErr(f.elements.phone,!/^03\d{2}[- ]?\d{7}$/.test(D('phone').replace(/\s/g,''))?'Enter a valid phone e.g. 0300 1234567':'')&&ok;
+ok=fErr(f.elements.pass,D('pass').length<6?'Minimum 6 characters':'')&&ok;
+ok=fErr(f.elements.pass2,D('pass2')!==D('pass')?'Passwords do not match':'')&&ok;
+if(!ok)return;
+if(users.find(x=>x.email===D('email').toLowerCase())){fErr(f.elements.email,'Account already exists');return}
+/* BACKEND: POST /api/register with hashed password server-side */
+users.push({id:'u'+Date.now(),name:D('name'),email:D('email').toLowerCase(),phone:D('phone'),pass:hash(D('pass')),created:new Date().toISOString().slice(0,10),addresses:[],pays:[]});
+DB.set('users',users);session={name:D('name'),email:D('email').toLowerCase()};DB.set('session',session);
+toast('Account created successfully!');location.hash='#/account';render()}
+else if(kind==='forgot'){if(!fErr(f.elements.email,!emailOk(D('email'))?'Enter a valid email':''))return;$('#forgotOk').style.display='flex';toast('Reset link sent (demo).','info')}
+else if(kind==='contact'){let ok=true;ok=fErr(f.elements.name,!D('name'))&&ok;ok=fErr(f.elements.email,!emailOk(D('email')))&&ok;ok=fErr(f.elements.subject,!D('subject'))&&ok;ok=fErr(f.elements.msg,D('msg').length<10?'Message too short':'')&&ok;if(!ok)return;
+messages.unshift({name:D('name'),email:D('email'),phone:D('phone'),subject:D('subject'),msg:D('msg'),date:new Date().toISOString().slice(0,10)});DB.set('messages',messages);f.reset();toast('Message sent successfully!')}
+else if(kind==='review'){const pid=f.dataset.id;reviews[pid]=reviews[pid]||[];reviews[pid].unshift({n:session.name,r:+$('#revRating').value,t:D('text'),d:new Date().toISOString().slice(0,10)});DB.set('reviews',reviews);toast('Review submitted — thank you!');render()}
+else if(kind==='profile'){const u=users.find(x=>x.email===session.email);u.name=D('name');u.phone=D('phone');DB.set('users',users);session.name=u.name;DB.set('session',session);toast('Profile updated!');render()}
+else if(kind==='address'){const u=users.find(x=>x.email===session.email);u.addresses=u.addresses||[];u.addresses.push({label:D('label')||'Home',province:D('province'),city:D('city'),area:D('area'),address:D('address'),postal:D('postal')});DB.set('users',users);toast('Address saved!');render()}
+else if(kind==='paymethod'){const u=users.find(x=>x.email===session.email);u.pays=u.pays||[];u.pays.push({type:D('type'),label:D('label')||'—'});DB.set('users',users);toast('Payment method saved!');render()}
+else if(kind==='changepass'){const u=users.find(x=>x.email===session.email);
+if(u.pass!==hash(D('old'))){toast('Current password is incorrect.','error');return}
+if(D('nw').length<6||D('nw')!==D('nw2')){toast('New passwords must match (min 6 chars).','error');return}
+u.pass=hash(D('nw'));DB.set('users',users);toast('Password updated!');f.reset()}
+else if(kind==='admin-login'){const em=D('email').toLowerCase();
+if(em===ADMIN.email&&hash(D('pass'))===ADMIN.pass){session={name:'Store Admin',email:em,admin:true};DB.set('session',session);toast('Welcome back, Admin!');render()}
+else toast('Invalid admin credentials.','error')}
+else if(kind==='admin-product'){const pid=D('pid');const custom=f.elements.imgurl.value.trim();
+const data={name:D('name'),cat:D('cat'),price:+D('price'),old:+D('old')||null,stock:+D('stock')||0,rating:Math.min(5,Math.max(1,+D('rating')||4.5)),desc:D('desc'),img:custom||D('imgsel'),colors:D('colors').split(',').map(s=>s.trim()).filter(Boolean)};
+if(!data.name||!data.price){toast('Name and price are required.','error');return}
+if(pid){const p=prod(pid);Object.assign(p,data);toast('Product updated!')}else{products.unshift(Object.assign({id:'p'+Date.now(),rc:0,sold:0,isNew:true,best:false},data));toast('Product added!')}
+saveP();closeAll();render()}
+else if(kind==='admin-coupon'){const code=D('code').toUpperCase();if(!code||!+D('value')){toast('Enter code and value.','error');return}
+if(coupons.find(c=>c.code===code)){toast('Coupon already exists.','error');return}
+coupons.push({code,type:D('type'),value:+D('value'),active:true});DB.set('coupons',coupons);toast('Coupon created!');render()}
+else if(kind==='admin-settings'){settings={shipFee:+D('shipFee')||200,freeOver:+D('freeOver')||5000,eta:D('eta')||'3–7 working days'};DB.set('settings',settings);toast('Settings saved!');render()}
+});
+
+/* ---------- init ---------- */
+window.addEventListener('scroll',()=>{$('#hdr').classList.toggle('scrolled',scrollY>10);$('#toTop').classList.toggle('show',scrollY>600)});
+window.addEventListener('load',()=>{setTimeout(()=>document.body.classList.add('loaded'),700)});
+setTimeout(()=>document.body.classList.add('loaded'),2500); // safety
+updateBadges();render();
+</script>
+</body>
+</html>
